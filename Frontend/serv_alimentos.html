@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alimentos y Nutrición - FisioSalud</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores anaranjados */
+        :root {
+            --primary: #FF9A76;
+            --primary-light: #FFB59A;
+            --primary-dark: #E88A66;
+            --secondary: #75AB92;
+            --secondary-light: #93B19F;
+            --accent: #4A6572;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-light);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .breadcrumb-links {
+            display: flex;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-links a {
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .breadcrumb-links a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb-links span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Categorías de Nutrición */
+        .nutrition-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filtros */
+        .filters {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 40px;
+        }
+
+        .filters-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filters-title h3 {
+            color: var(--primary);
+        }
+
+        .clear-filters {
+            color: var(--gray);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .clear-filters:hover {
+            color: var(--primary);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .filter-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .filter-card.active {
+            background-color: var(--primary-light);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-icon {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .filter-card.active .filter-icon {
+            color: white;
+        }
+
+        .filter-card h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Grid de Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-header {
+            padding: 25px;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .product-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .product-body {
+            padding: 25px;
+        }
+
+        .product-features {
+            margin: 20px 0;
+        }
+
+        .product-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+
+        .product-features li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-weight {
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-footer {
+            padding: 0 25px 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-footer .btn {
+            flex: 1;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge-popular {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .badge-new {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .badge-organic {
+            background-color: #28a745;
+            color: white;
+        }
+
+        /* Beneficios Section */
+        .benefits-section {
+            background-color: var(--light);
+            padding: 80px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .benefit-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .benefit-card p {
+            color: var(--gray);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-footer {
+                flex-direction: column;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .filters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">FS</div>
+                <div class="logo-text">FisioSalud</div>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="/inicio" class="btn">Volver al inicio</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Alimentos y Nutrición Especializada</h1>
+            <p>Complementa tu tratamiento con nuestra línea de productos nutricionales formulados para potenciar tu recuperación y bienestar.</p>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-links">
+                <a href="/inicio">Inicio</a> / <span>Alimentos y Nutrición</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos de Nutrición -->
+    <section class="nutrition-section" id="productos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Productos Nutricionales</h2>
+                <p>Selecciona los suplementos y alimentos que mejor se adapten a tus necesidades</p>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filters">
+                <div class="filters-title">
+                    <h3>Filtrar Productos</h3>
+                    <div class="clear-filters">Limpiar filtros</div>
+                </div>
+                <div class="filters-grid">
+                    <div class="filter-card active" data-category="all">
+                        <div class="filter-icon">
+                            <i class="fas fa-filter"></i>
+                        </div>
+                        <h4>Todos</h4>
+                    </div>
+                    <div class="filter-card" data-category="weight">
+                        <div class="filter-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <h4>Control de Peso</h4>
+                    </div>
+                    <div class="filter-card" data-category="performance">
+                        <div class="filter-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h4>Rendimiento</h4>
+                    </div>
+                    <div class="filter-card" data-category="bone">
+                        <div class="filter-icon">
+                            <i class="fas fa-bone"></i>
+                        </div>
+                        <h4>Salud Ósea</h4>
+                    </div>
+                    <div class="filter-card" data-category="heart">
+                        <div class="filter-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Cardiovascular</h4>
+                    </div>
+                    <div class="filter-card" data-category="organic">
+                        <div class="filter-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Orgánicos</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div class="products-grid">
+                <!-- Producto 1 -->
+                <div class="product-card" data-category="performance">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-capsules"></i></div>
+                        <div>
+                            <h3>Proteína en Polvo</h3>
+                            <div class="badge badge-popular">POPULAR</div>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Proteína de suero de leche de alta calidad para recuperación muscular y desarrollo de masa magra.</p>
+                        <ul class="product-features">
+                            <li>25g de proteína por porción</li>
+                            <li>Bajo en lactosa</li>
+                            <li>Sabores naturales</li>
+                            <li>Sin edulcorantes artificiales</li>
+                            <li>Fácil digestión</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$85.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 900g
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="/nutricion/AC3311" class="btn">Más info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card" data-category="organic">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-apple-alt"></i></div>
+                        <div>
+                            <h3>Multivitamínico Completo <span class="badge badge-organic">ORGÁNICO</span></h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Complejo vitamínico y mineral de origen orgánico para fortalecer el sistema inmunológico.</p>
+                        <ul class="product-features">
+                            <li>22 vitaminas y minerales</li>
+                            <li>Origen 100% orgánico</li>
+                            <li>Libre de alérgenos</li>
+                            <li>Fórmula de liberación prolongada</li>
+                            <li>Apto para veganos</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$45.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 60 tabletas
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="/nutricion/BD1245" class="btn">Más info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card" data-category="heart">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-fish"></i></div>
+                        <div>
+                            <h3>Omega 3 Premium <span class="badge badge-new">NUEVO</span></h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Ácidos grasos esenciales de alta pureza para salud cardiovascular y cognitiva.</p>
+                        <ul class="product-features">
+                            <li>1000mg de EPA/DHA por porción</li>
+                            <li>Libre de metales pesados</li>
+                            <li>Certificado de pureza</li>
+                            <li>Cápsulas de gelatina blanda</li>
+                            <li>Sin sabor a pescado</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$65.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 120 cápsulas
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="/nutricion/NH4316" class="btn">Más info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product-card" data-category="performance">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-cookie-bite"></i></div>
+                        <div>
+                            <h3>Barritas Proteicas</h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Snack saludable alto en proteína y fibra, perfecto para entre comidas o post-entreno.</p>
+                        <ul class="product-features">
+                            <li>15g de proteína por barra</li>
+                            <li>Bajo contenido de azúcar</li>
+                            <li>Alta en fibra dietética</li>
+                            <li>Sin gluten</li>
+                            <li>3 sabores disponibles</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$25.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 6 unidades
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 5 -->
+                <div class="product-card" data-category="bone">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-mortar-pestle"></i></div>
+                        <div>
+                            <h3>Colágeno Hidrolizado</h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Suplemento para salud articular, ósea y de la piel. Mejora la flexibilidad y reduce el dolor articular.</p>
+                        <ul class="product-features">
+                            <li>Colágeno tipo I y III</li>
+                            <li>Fácil absorción</li>
+                            <li>Sin sabor (neutro)</li>
+                            <li>Mezcla fácil con líquidos</li>
+                            <li>Resultados en 4-8 semanas</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$55.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 300g
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 6 -->
+                <div class="product-card" data-category="weight organic">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-seedling"></i></div>
+                        <div>
+                            <h3>Batido Nutricional Completo <span class="badge badge-organic">ORGÁNICO</span></h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Reemplazo de comida completo con balance perfecto de macronutrientes para control de peso.</p>
+                        <ul class="product-features">
+                            <li>20g de proteína vegetal</li>
+                            <li>26 vitaminas y minerales</li>
+                            <li>Probióticos incluidos</li>
+                            <li>Bajo índice glucémico</li>
+                            <li>Sin lácteos ni soya</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$75.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 450g
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 7: Nuevo - Control de Peso -->
+                <div class="product-card" data-category="weight">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-burn"></i></div>
+                        <div>
+                            <h3>Quemador Natural <span class="badge badge-new">NUEVO</span></h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Suplemento termogénico natural que acelera el metabolismo y ayuda en la quema de grasa.</p>
+                        <ul class="product-features">
+                            <li>Extracto de té verde</li>
+                            <li>Guaraná natural</li>
+                            <li>Sin estimulantes artificiales</li>
+                            <li>Aumenta energía naturalmente</li>
+                            <li>Control del apetito</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$52.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 90 cápsulas
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 8: Nuevo - Rendimiento -->
+                <div class="product-card" data-category="performance">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <h3>Pre-Entreno Energético</h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Fórmula pre-entrenamiento para maximizar el rendimiento físico y la resistencia durante el ejercicio.</p>
+                        <ul class="product-features">
+                            <li>Beta-alanina para resistencia</li>
+                            <li>Creatina monohidratada</li>
+                            <li>BCAAs en proporción 2:1:1</li>
+                            <li>Mejora el enfoque mental</li>
+                            <li>Sin crash posterior</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$68.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 400g
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 9: Nuevo - Salud Ósea -->
+                <div class="product-card" data-category="bone">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-bone"></i></div>
+                        <div>
+                            <h3>Calcio + Vitamina D3</h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Suplemento esencial para mantener huesos fuertes y prevenir la osteoporosis.</p>
+                        <ul class="product-features">
+                            <li>Calcio de alta absorción</li>
+                            <li>Vitamina D3 para fijación</li>
+                            <li>Magnesio y zinc incluidos</li>
+                            <li>Fórmula masticable</li>
+                            <li>Sabor natural a vainilla</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$38.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 60 tabletas
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 10: Nuevo - Cardiovascular -->
+                <div class="product-card" data-category="heart">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-heartbeat"></i></div>
+                        <div>
+                            <h3>Coenzima Q10 <span class="badge badge-popular">POPULAR</span></h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Antioxidante poderoso que mejora la salud cardiovascular y proporciona energía a nivel celular.</p>
+                        <ul class="product-features">
+                            <li>100mg de CoQ10 por cápsula</li>
+                            <li>Mejora la función cardíaca</li>
+                            <li>Potente antioxidante</li>
+                            <li>Aumenta energía celular</li>
+                            <li>Forma altamente biodisponible</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$72.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 60 cápsulas
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 11: Nuevo - Orgánico -->
+                <div class="product-card" data-category="organic">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-leaf"></i></div>
+                        <div>
+                            <h3>Jugo de Aloe Vera Orgánico <span class="badge badge-organic">ORGÁNICO</span></h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Jugo puro de aloe vera para mejorar la digestión, desintoxicar el organismo y fortalecer el sistema inmunológico.</p>
+                        <ul class="product-features">
+                            <li>Certificación orgánica</li>
+                            <li>100% puro sin conservantes</li>
+                            <li>Mejora la salud digestiva</li>
+                            <li>Propiedades antiinflamatorias</li>
+                            <li>Hidratación profunda</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$42.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 1 Litro
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Producto 12: Nuevo - Control de Peso -->
+                <div class="product-card" data-category="weight">
+                    <div class="product-header">
+                        <div class="product-icon"><i class="fas fa-apple-alt"></i></div>
+                        <div>
+                            <h3>Fibra Soluble Premium</h3>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <p>Suplemento de fibra que promueve la saciedad, mejora el tránsito intestinal y ayuda en el control de peso.</p>
+                        <ul class="product-features">
+                            <li>Mezcla de fibras solubles</li>
+                            <li>Promueve saciedad prolongada</li>
+                            <li>Mejora salud intestinal</li>
+                            <li>Regula niveles de azúcar</li>
+                            <li>Sabor neutro para mezclar</li>
+                        </ul>
+                        <div class="product-meta">
+                            <div class="product-price">$35.000</div>
+                            <div class="product-weight">
+                                <i class="fas fa-weight-hanging"></i> 500g
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <a href="#" class="btn">Comprar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Beneficios de Nuestra Línea Nutricional</h2>
+                <p>Diseñados para complementar tu tratamiento y acelerar tu recuperación</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Mayor Energía</h3>
+                    <p>Nutrientes esenciales que proporcionan energía sostenida para tus actividades diarias y terapias.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-muscle"></i>
+                    </div>
+                    <h3>Recuperación Muscular</h3>
+                    <p>Proteínas de alta calidad que ayudan en la reparación y construcción del tejido muscular.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Sistema Inmunológico</h3>
+                    <p>Vitaminas y minerales que fortalecen tus defensas durante el proceso de recuperación.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <h3>Salud Ósea y Articular</h3>
+                    <p>Nutrientes específicos para mantener huesos fuertes y articulaciones flexibles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>¿Necesitas Asesoría Nutricional Personalizada?</h2>
+            <p>Nuestros nutricionistas están listos para crear un plan alimenticio específico para tus necesidades de recuperación y bienestar.</p>
+            <div class="cta-buttons">
+                <a href="cita.html" class="btn btn-secondary">Agendar Consulta</a>
+                <a href="contacto.html" class="btn btn-outline">Contactar Nutricionista</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FisioSalud</h3>
+                    <p>Tu centro integral de bienestar físico y nutricional.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul class="footer-links">
+                        <li><a href="/serv_terapia">Terapias Básicas</a></li>
+                        <li><a href="/requisitos_especiales">Terapias Especializadas</a></li>
+                        <li><a href="/servicios_terapia">Rehabilitación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Productos</h3>
+                    <ul class="footer-links">
+                        <li><a href="/implementos">Equipo Terapéutico</a></li>
+                        <li><a href="/nutricionales">Suplementos</a></li>
+                        <li><a href="/nutricionales">Productos Nutricionales</a></li>
+                        <li><a href="/implementos">Accesorios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Salud 123, Ciudad</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@fisiosalud.com</li>
+                        <li><i class="fas fa-clock"></i> Lun-Vie: 8am - 8pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FisioSalud. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filtrado de productos por categoría
+            const filterCards = document.querySelectorAll('.filter-card');
+            const productCards = document.querySelectorAll('.product-card');
+            const clearFiltersBtn = document.querySelector('.clear-filters');
+
+            filterCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remover active de todos los filtros
+                    filterCards.forEach(c => c.classList.remove('active'));
+                    // Agregar active al filtro clickeado
+                    this.classList.add('active');
+
+                    const category = this.getAttribute('data-category');
+
+                    // Mostrar/ocultar productos según categoría
+                    productCards.forEach(productCard => {
+                        const productCategories = productCard.getAttribute('data-category').split(' ');
+                        
+                        if (category === 'all' || productCategories.includes(category)) {
+                            productCard.style.display = 'block';
+                            setTimeout(() => {
+                                productCard.style.opacity = '1';
+                                productCard.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            productCard.style.opacity = '0';
+                            productCard.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                productCard.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+
+            // Limpiar filtros
+            clearFiltersBtn.addEventListener('click', function() {
+                filterCards.forEach(c => c.classList.remove('active'));
+                filterCards[0].classList.add('active'); // Activar "Todos"
+                
+                productCards.forEach(productCard => {
+                    productCard.style.display = 'block';
+                    setTimeout(() => {
+                        productCard.style.opacity = '1';
+                        productCard.style.transform = 'translateY(0)';
+                    }, 50);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FisioSalud - Servicios Terapéuticos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores y fuentes */
+        :root {
+            --primary: #45615f;
+            --primary-light: #264441;
+            --primary-dark: #21573f;
+            --secondary: #FF9A76;
+            --secondary-light: #FFB59A;
+            --accent: #4A6572;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-light);
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Carrusel de Categorías */
+        .carousel-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 0;
+        }
+
+        .slide-content {
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .slide-header {
+            padding: 40px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .slide-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .slide-body {
+            padding: 40px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .slide-info {
+            flex: 1;
+        }
+
+        .slide-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .slide-info p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .service-list {
+            margin-bottom: 20px;
+        }
+
+        .service-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+
+        .service-list li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .slide-image {
+            flex: 1;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        .slide-footer {
+            padding: 0 40px 40px;
+        }
+
+        /* Colores específicos para cada slide */
+        .slide-1 .slide-header {
+            background-color: var(--primary);
+        }
+
+        .slide-2 .slide-header {
+            background-color: var(--secondary);
+        }
+
+        .slide-3 .slide-header {
+            background-color: var(--accent);
+        }
+
+        /* Controles del carrusel */
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .indicator.active {
+            background-color: var(--primary);
+        }
+
+        /* Sección de Filtros */
+        .filters-section {
+            background-color: white;
+            padding: 60px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filters-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .filters-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .filters-title h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .filter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+            border-color: var(--primary-light);
+        }
+
+        .filter-card.active {
+            background-color: var(--primary-light);
+            color: white;
+        }
+
+        .filter-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .filter-card.active .filter-icon {
+            color: white;
+        }
+
+        .filter-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta {
+            background-color: var(--light);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--gray);
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .slide-body {
+                flex-direction: column;
+            }
+            
+            .slide-image {
+                min-height: 200px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .filters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">FS</div>
+                <div class="logo-text">FisioSalud</div>
+            </div>
+            <nav>
+            </nav>
+            <div class="nav-actions">
+                <a href="/inicio" class="btn">Volver al inicio</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Tu bienestar integral es nuestra prioridad</h1>
+            <p>En FisioSalud ofrecemos una amplia gama de servicios terapéuticos y productos para cuidar de tu salud física y nutricional.</p>
+        </div>
+    </section>
+
+    <!-- Carrusel de Categorías -->
+    <section class="carousel-section" id="carrusel">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestras Categorías de Servicios</h2>
+                <p>Descubre todos los servicios y productos que tenemos para ofrecerte</p>
+            </div>
+
+            <div class="carousel-container">
+                <div class="carousel">
+                    <!-- Slide 1: Terapias -->
+                    <div class="carousel-slide slide-1">
+                        <div class="slide-content">
+                            <div class="slide-header">
+                                <div class="slide-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                                <div>
+                                    <h2>Servicios Terapéuticos</h2>
+                                    <p>Desde tratamientos básicos hasta terapias especializadas</p>
+                                </div>
+                            </div>
+                            <div class="slide-body">
+                                <div class="slide-info">
+                                    <h3>Recupera tu movilidad y bienestar</h3>
+                                    <p>Nuestros servicios terapéuticos están diseñados para ayudarte a recuperar tu salud física, aliviar el dolor y mejorar tu calidad de vida. Contamos con especialistas certificados y las técnicas más avanzadas.</p>
+                                    
+                                    <h4>Servicios Disponibles:</h4>
+                                    <ul class="service-list">
+                                        <li>Estiramientos y movilidad básica</li>
+                                        <li>Masajes terapéuticos y relajantes</li>
+                                        <li>Fisioterapia deportiva y rehabilitación</li>
+                                        <li>Terapia manual y osteopatía</li>
+                                        <li>Rehabilitación post-operatoria</li>
+                                        <li>Punción seca y electrólisis percutánea</li>
+                                        <li>Terapias especializadas con autorización médica</li>
+                                    </ul>
+                                    
+                                    <p class="note"><strong>Nota:</strong> Algunas terapias especializadas requieren autorización de un especialista médico.</p>
+                                </div>
+                                <div class="slide-image">
+                                    <image src="https://tse1.mm.bing.net/th/id/OIP.xoLIU6xYMq14gp2G9yyMSgHaLH?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Terapia Física" style="width:100%; height:auto;">
+                                </div>
+                            </div>
+                            <div class="slide-footer">
+                                <a href="/servicios_terapeuticos" class="btn">Ver Todos los Servicios Terapéuticos</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Implementos -->
+                    <div class="carousel-slide slide-2">
+                        <div class="slide-content">
+                            <div class="slide-header">
+                                <div class="slide-icon"><i class="fas fa-dumbbell"></i></div>
+                                <div>
+                                    <h2>Productos para Terapias</h2>
+                                    <p>Equipamiento profesional para tu recuperación</p>
+                                </div>
+                            </div>
+                            <div class="slide-body">
+                                <div class="slide-info">
+                                    <h3>Complementa tu tratamiento en casa</h3>
+                                    <p>Ofrecemos una amplia gama de productos terapéuticos de alta calidad para que puedas continuar tu recuperación en la comodidad de tu hogar. Todos nuestros productos están seleccionados por especialistas.</p>
+                                    
+                                    <h4>Productos Disponibles:</h4>
+                                    <ul class="service-list">
+                                        <li>Mancuernas y pesas ajustables</li>
+                                        <li>Pelotas de ejercicio y estabilidad</li>
+                                        <li>Bandas elásticas de diferentes resistencias</li>
+                                        <li>Rodillos de espuma y masaje</li>
+                                        <li>Equipo de electroterapia TENS/EMS</li>
+                                        <li>Almohadillas térmicas y de frío</li>
+                                        <li>Kinesiotape y vendajes funcionales</li>
+                                        <li>Equipos de ultrasonido terapéutico</li>
+                                    </ul>
+                                    
+                                    <p><strong>Garantía:</strong> Todos nuestros productos incluyen garantía y asesoría de uso.</p>
+                                </div>
+                                <div class="slide-image">
+                                    <image src="https://gnd-content.dev/blog/wp-content/uploads/2023/05/Tipos-de-suplementos-nutricionales-1208x1536.jpg" alt="Implementos Terapéuticos" style="width:100%; height:auto;">
+                                </div>
+                            </div>
+                            <div class="slide-footer">
+                                <a href="/servicios_alimenticios" class="btn">Ver Catálogo de Productos Nutricionales</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Nutrición -->
+                    <div class="carousel-slide slide-3">
+                        <div class="slide-content">
+                            <div class="slide-header">
+                                <div class="slide-icon"><i class="fas fa-apple-alt"></i></div>
+                                <div>
+                                    <h2>Productos Nutricionales</h2>
+                                    <p>Alimentación especializada para tu recuperación</p>
+                                </div>
+                            </div>
+                            <div class="slide-body">
+                                <div class="slide-info">
+                                    <h3>Nutrición especializada para potenciar tu recuperación</h3>
+                                    <p>Una alimentación adecuada es fundamental para cualquier proceso de recuperación. Nuestros productos nutricionales están formulados específicamente para apoyar la rehabilitación y el bienestar general.</p>
+                                    
+                                    <h4>Productos Disponibles:</h4>
+                                    <ul class="service-list">
+                                        <li>Suplementos vitamínicos y minerales</li>
+                                        <li>Proteínas y aminoácidos para recuperación muscular</li>
+                                        <li>Productos para control de peso y composición corporal</li>
+                                        <li>Alimentos especializados sin alérgenos</li>
+                                        <li>Suplementos para salud articular y ósea</li>
+                                        <li>Productos para mejorar el rendimiento físico</li>
+                                        <li>Batidos y alimentos de fácil consumo</li>
+                                    </ul>
+                                    
+                                    <p><strong>Asesoría incluida:</strong> Consulta con nuestros nutricionistas para un plan personalizado.</p>
+                                </div>
+                                <div class="slide-image">
+                                    <image src="https://tse4.mm.bing.net/th/id/OIP.UH74XIyxba5xAX-4nUQzBQAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Productos Nutricionales" style="width:100%; height:auto;">
+                                </div>
+                            </div>
+                            <div class="slide-footer">
+                                <a href="/servicios_implementos" class="btn">Ver Lista de implementos Disponibles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles del carrusel -->
+            <div class="carousel-controls">
+                <div class="carousel-btn prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="carousel-indicators">
+                    <div class="indicator active" data-slide="0"></div>
+                    <div class="indicator" data-slide="1"></div>
+                    <div class="indicator" data-slide="2"></div>
+                </div>
+                <div class="carousel-btn next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+ 
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FisioSalud</h3>
+                    <p>Tu centro integral de bienestar físico y nutricional.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul class="footer-links">
+                        <li><a href="/serv_terapia">Terapias Básicas</a></li>
+                        <li><a href="/requisitos_especiales">Terapias Especializadas</a></li>
+                        <li><a href="/servicios_terapia">Rehabilitación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Productos</h3>
+                    <ul class="footer-links">
+                        <li><a href="/implementos">Equipo Terapéutico</a></li>
+                        <li><a href="/nutricionales">Suplementos</a></li>
+                        <li><a href="/nutricionales">Productos Nutricionales</a></li>
+                        <li><a href="/implementos">Accesorios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Salud 123, Ciudad</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@fisiosalud.com</li>
+                        <li><i class="fas fa-clock"></i> Lun-Vie: 8am - 8pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FisioSalud. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidad del carrusel
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.querySelector('.carousel');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            // Función para actualizar el carrusel
+            function updateCarousel() {
+                carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Actualizar indicadores
+                indicators.forEach((indicator, index) => {
+                    if (index === currentSlide) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+
+            // Event listeners para los botones
+            nextBtn.addEventListener('click', function() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            });
+
+            prevBtn.addEventListener('click', function() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            });
+
+            // Event listeners para los indicadores
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', function() {
+                    currentSlide = index;
+                    updateCarousel();
+                });
+            });
+
+            // Cambio automático cada 8 segundos
+            setInterval(function() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            }, 8000);
+
+            // Funcionalidad para los filtros
+            const filterCards = document.querySelectorAll('.filter-card');
+            
+            filterCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remover clase active de todos los filtros
+                    filterCards.forEach(c => c.classList.remove('active'));
+                    // Agregar clase active al filtro clickeado
+                    this.classList.add('active');
+                    
+                    // Aquí iría la lógica para filtrar los servicios
+                    // según el filtro seleccionado
+                });
+            });
+        });
+    </script>
+</body>
+</html>

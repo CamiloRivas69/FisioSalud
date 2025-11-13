@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ servicio.nombre }} - FisioSalud</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+    :root {
+        --primary: #2a8c82;
+        --secondary: #4db6ac;
+        --light: #f4fbf9;
+        --dark: #1a535c;
+        --radius: 12px;
+        --shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--light);
+        margin: 0;
+        padding: 0;
+        color: var(--dark);
+        line-height: 1.6;
+    }
+
+    .modal {
+        background: white;
+        max-width: 1100px;
+        margin: 60px auto;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: visible;
+        padding: 30px;
+    }
+
+    .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #e0f2f1;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+    }
+
+    .modal-icon {
+        font-size: 40px;
+        color: var(--primary);
+        margin-right: 15px;
+    }
+
+    .modal-title h2 {
+        margin: 0;
+        font-size: 1.8rem;
+        color: var(--primary);
+        word-wrap: break-word;
+    }
+
+    .modal-title p {
+        margin-top: 5px;
+        color: #555;
+        font-size: 1rem;
+        max-width: 800px;
+        word-break: break-word;
+        white-space: normal;
+    }
+
+    .modal-close {
+        font-size: 28px;
+        text-decoration: none;
+        color: #888;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+
+    .modal-close:hover {
+        color: var(--primary);
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+        gap: 30px;
+        margin-bottom: 25px;
+    }
+
+    .info-section {
+        background: var(--light);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+        overflow: visible;
+    }
+
+    .section-title {
+        color: var(--primary);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #e0f2f1;
+        word-wrap: break-word;
+        white-space: normal;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #444;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .info-value {
+        text-align: right;
+        color: #555;
+        flex: 1;
+        margin-left: 10px;
+        word-break: break-word;
+        white-space: normal;
+    }
+
+    .features-list, .requirements-list {
+        padding-left: 20px;
+        margin: 0;
+        list-style: disc;
+        color: #444;
+        word-wrap: break-word;
+    }
+
+    .features-list li, .requirements-list li {
+        margin-bottom: 6px;
+        line-height: 1.4;
+        white-space: normal;
+    }
+
+    .therapist-card {
+        background: white;
+        border: 1px solid #e0f2f1;
+        border-radius: var(--radius);
+        padding: 15px;
+        text-align: center;
+    }
+
+    .therapist-name {
+        font-weight: bold;
+        color: var(--dark);
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+    }
+
+    .therapist-specialty {
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .therapist-schedule {
+        margin-top: 8px;
+        color: var(--secondary);
+        font-size: 0.95rem;
+    }
+
+    .modality-tag {
+        background: var(--secondary);
+        color: white;
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-weight: 500;
+        margin-top: 10px;
+    }
+
+    .modal-footer {
+        border-top: 2px solid #e0f2f1;
+        margin-top: 25px;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .price-section {
+        font-size: 1.4rem;
+        color: var(--primary);
+        font-weight: bold;
+    }
+
+    .duration {
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    .modal-actions a {
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: var(--radius);
+        font-weight: 600;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .btn {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn:hover {
+        background: var(--secondary);
+    }
+
+    .btn-outline {
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        background: none;
+    }
+
+    .btn-outline:hover {
+        background: var(--primary);
+        color: white;
+    }
+
+    /* Responsividad */
+    @media (max-width: 768px) {
+        .modal {
+            padding: 20px;
+            margin: 20px;
+        }
+        .modal-title h2 {
+            font-size: 1.5rem;
+        }
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-icon">
+                <i class="fas fa-hand-holding-medical"></i>
+            </div>
+            <div class="modal-title">
+                <h2>{{ servicio.nombre }}</h2>
+                <p>{{ servicio.descripcion }}</p>
+            </div>
+            <a href="/serv_terapia" class="modal-close" title="Volver">&times;</a>
+        </div>
+
+        <div class="modal-body">
+            <div class="info-grid">
+                <div>
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-user-md"></i> Terapeuta Disponible</h3>
+                        <div class="therapist-card">
+                            <div class="therapist-name">{{ servicio.terapeuta_disponible or 'No especificado' }}</div>
+                            <div class="therapist-specialty">Especialista Certificado</div>
+                            <div class="therapist-schedule">
+                                <i class="fas fa-clock"></i> {{ servicio.inicio_jornada }} AM - {{ servicio.final_jornada }} PM 
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-info-circle"></i> Detalles del Servicio</h3>
+                        <div class="info-items">
+                            <div class="info-item"><span class="info-label"><i class="fas fa-clock"></i> Duración</span><span class="info-value">{{ servicio.duracion or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-bolt"></i> Intensidad</span><span class="info-value">{{ servicio.intensidad or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-dumbbell"></i> Equipamiento</span><span class="info-value">{{ servicio.equipamento or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-chart-line"></i> Sesiones Promedio</span><span class="info-value">{{ servicio.promedio_sesiones or 'No especificado' }}</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-laptop-house"></i> Modalidad de Atención</h3>
+                        <div class="modality-tag"><i class="fas fa-clinic-medical"></i> {{ servicio.modalidad or 'No especificada' }}</div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-heartbeat"></i> Condiciones que Trata</h3>
+                        <ul class="features-list">
+                            {% if servicio.condiciones_tratar %}
+                                {% for condicion in servicio.condiciones_tratar.split(',') %}
+                                    <li>{{ condicion.strip() }}</li>
+                                {% endfor %}
+                            {% else %}
+                                <li>No especificadas</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-clipboard-check"></i> Requisitos Especiales</h3>
+                        <ul class="requirements-list">
+                            {% if servicio.requisitos %}
+                                {% for req in servicio.requisitos.split(',') %}
+                                    <li>{{ req.strip() }}</li>
+                                {% endfor %}
+                            {% else %}
+                                <li>No especificados</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3 class="section-title"><i class="fas fa-check-circle"></i> Beneficios y Resultados</h3>
+                <ul class="features-list">
+                    {% if servicio.beneficios %}
+                        {% for ben in servicio.beneficios.split(',') %}
+                            <li>{{ ben.strip() }}</li>
+                        {% endfor %}
+                    {% else %}
+                        <li>No especificados</li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h3 class="section-title"><i class="fas fa-exclamation-triangle"></i> Consideraciones Importantes</h3>
+                <ul class="requirements-list">
+                    {% if servicio.consideraciones %}
+                        {% for c in servicio.consideraciones.split(',') %}
+                            <li>{{ c.strip() }}</li>
+                        {% endfor %}
+                    {% else %}
+                        <li>No especificadas</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <div class="price-section">
+                <div class="price">${{ "{:,}".format(servicio.precio | int) if servicio.precio else "0" }}</div>
+                <div class="duration"><i class="fas fa-clock"></i> {{ servicio.duracion or 'Duración no definida' }}</div>
+            </div>
+            <div class="modal-actions">
+                <a href="/serv_terapia" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Volver</a>
+                <a href="/cita" class="btn"><i class="fas fa-calendar-plus"></i> Agendar Cita</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

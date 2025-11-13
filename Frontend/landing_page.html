@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FisioSalud - Centro de Terapia y Rehabilitación</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2C5F7A;
+            --primary-dark: #1E4A63;
+            --primary-light: #3A7CA5;
+            --secondary: #75AB92;
+            --accent: #9B3612;
+            --nutrition: #FF9A76;
+            --equipment: #4A6572;
+            --ai-color: #24516e;
+            --light: #F8F9FA;
+            --dark: #2D3748;
+            --gray: #6B7280;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            min-width: 120px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: #E55A2B;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-nutrition {
+            background: var(--nutrition);
+        }
+
+        .btn-nutrition:hover {
+            background: #FF8A5F;
+        }
+
+        .btn-equipment {
+            background: var(--equipment);
+        }
+
+        .btn-equipment:hover {
+            background: #3A5463;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 160px 0 100px;
+            margin-top: 70px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .image-placeholder i {
+            font-size: 4rem;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        .image-placeholder p {
+            opacity: 0.8;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .stat-card {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+            padding: 30px;
+            background: var(--light);
+            border-radius: var(--border-radius);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Services Overview Section */
+        .services-overview {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-category {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .service-category.therapeutic::before {
+            background: var(--primary);
+        }
+
+        .service-category.nutrition::before {
+            background: var(--nutrition);
+        }
+
+        .service-category.equipment::before {
+            background: var(--equipment);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .service-icon.therapeutic {
+            background: var(--primary);
+        }
+
+        .service-icon.nutrition {
+            background: var(--nutrition);
+        }
+
+        .service-icon.equipment {
+            background: var(--equipment);
+        }
+
+        .service-category h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+        }
+
+        .service-category p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .service-features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .service-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .service-feature i {
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .service-feature.nutrition i {
+            color: var(--nutrition);
+        }
+
+        .service-feature.equipment i {
+            color: var(--equipment);
+        }
+
+        /* Process Section */
+        .process {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto;
+            border: 4px solid white;
+        }
+
+        .step-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .step h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .step p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* AI Promotional Section */
+        .ai-promotional {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #132366 0%, #356354 100%);
+            color: white;
+        }
+
+        .ai-promo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .ai-promo-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        .ai-promo-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .ai-promo-description {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .ai-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .ai-benefit {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .benefit-content p {
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .ai-cta-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .ai-promo-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ai-visual-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .ai-phone-mockup {
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .phone-screen {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ai-chat-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .ai-message {
+            justify-content: flex-start;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--ai-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .user-message .message-avatar {
+            background: var(--primary);
+        }
+
+        .message-content {
+            background: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            max-width: 70%;
+        }
+
+        .ai-message .message-content {
+            background: var(--ai-color);
+            color: white;
+        }
+
+        .ai-feature-tags {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .feature-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-column h3 {
+            color: var(--light);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: #CBD5E0;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-description {
+            color: #CBD5E0;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #CBD5E0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid, .ai-promo-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .stats-grid, .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons, .cta-buttons, .ai-cta-buttons {
+                flex-direction: column;
+            }
+            
+            .stats-grid, .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ai-feature-tags {
+                grid-template-columns: 1fr;
+            }
+            
+            .ai-benefit {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .benefit-icon {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header role="banner">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon" aria-hidden="true">FS</div>
+                    <div class="logo-text">FisioSalud</div>
+                </div>
+                <nav class="nav-menu" role="navigation" aria-label="Menú principal">
+                    <a href="#" class="nav-link" tabindex="0">Inicio</a>
+                    <a href="/servicios" class="nav-link" tabindex="0">Servicios</a>
+                    <a href="#fisiobot" class="nav-link" tabindex="0">FisioBot AI</a>
+                    <a href="#" class="nav-link" tabindex="0">Nosotros</a>
+                    <a href="/contacto" class="nav-link" tabindex="0">Contacto</a>
+                </nav>
+                <div class="nav-actions">
+                    <a href="/login" class="btn btn-outline">Ingresar</a>
+                    <a href="/registro" class="btn">Registrarse</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Tu camino hacia el bienestar integral comienza aquí</h1>
+                    <p>En FisioSalud combinamos terapia física avanzada con atención personalizada para devolverte tu calidad de vida. Más de 15 años de experiencia nos respaldan.</p>
+                    <div class="hero-buttons">
+                        <a href="/servicios" class="btn btn-secondary">Explorar Servicios</a>
+                        <a href="/cita" class="btn btn-outline">Agendar cita</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                        <image src="https://pmedic.es/wp-content/uploads/2023/02/mio-fisioterapista-portale-di-fisioterapia.jpg" 
+                        alt="Fisioterapeuta atendiendo a un paciente en la clínica" style="width:100%; height:auto;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Años de Experiencia</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-label">Pacientes Atendidos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Especialistas Certificados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Satisfacción del Paciente</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview Section -->
+    <section class="services-overview" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestros Servicios Integrales</h2>
+                <p class="section-subtitle">Un enfoque completo para tu salud y bienestar</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Servicios Terapéuticos -->
+                <div class="service-category therapeutic">
+                    <div class="service-icon therapeutic">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>Servicios Terapéuticos</h3>
+                    <p>Tratamientos especializados para recuperación y rehabilitación física con profesionales certificados.</p>
+                    
+                    <div class="service-features">
+                        <div class="service-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Terapia manual y masajes</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Rehabilitación deportiva</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Electroterapia avanzada</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Punción seca especializada</span>
+                        </div>
+                    </div>
+                    
+                    <a href="/servicios_terapeuticos" class="btn">Explorar Terapias</a>
+                </div>
+                
+                <!-- Servicios Nutricionales -->
+                <div class="service-category nutrition">
+                    <div class="service-icon nutrition">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Nutrición Especializada</h3>
+                    <p>Planes alimenticios personalizados para potenciar tu recuperación y mantener tu bienestar.</p>
+                    
+                    <div class="service-features">
+                        <div class="service-feature nutrition">
+                            <i class="fas fa-check"></i>
+                            <span>Evaluación nutricional completa</span>
+                        </div>
+                        <div class="service-feature nutrition">
+                            <i class="fas fa-check"></i>
+                            <span>Suplementos especializados</span>
+                        </div>
+                        <div class="service-feature nutrition">
+                            <i class="fas fa-check"></i>
+                            <span>Planes para control de peso</span>
+                        </div>
+                        <div class="service-feature nutrition">
+                            <i class="fas fa-check"></i>
+                            <span>Asesoría en alimentación saludable</span>
+                        </div>
+                    </div>
+                    
+                    <a href="/servicios_alimenticios" class="btn btn-nutrition">Ver Planes</a>
+                </div>
+                
+                <!-- Implementos Terapéuticos -->
+                <div class="service-category equipment">
+                    <div class="service-icon equipment">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Implementos Terapéuticos</h3>
+                    <p>Equipamiento profesional y productos especializados para continuar tu tratamiento en casa.</p>
+                    
+                    <div class="service-features">
+                        <div class="service-feature equipment">
+                            <i class="fas fa-check"></i>
+                            <span>Equipo de electroterapia</span>
+                        </div>
+                        <div class="service-feature equipment">
+                            <i class="fas fa-check"></i>
+                            <span>Materiales de rehabilitación</span>
+                        </div>
+                        <div class="service-feature equipment">
+                            <i class="fas fa-check"></i>
+                            <span>Productos ortopédicos</span>
+                        </div>
+                        <div class="service-feature equipment">
+                            <i class="fas fa-check"></i>
+                            <span>Asesoría en equipamiento</span>
+                        </div>
+                    </div>
+                    
+                    <a href="/servicios_implementos" class="btn btn-equipment">Ver Catálogo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestro Proceso de Atención</h2>
+                <p class="section-subtitle">Cuatro pasos simples hacia tu recuperación completa</p>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Evaluación Inicial</h3>
+                        <p>Diagnóstico completo y personalizado de tu condición</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Plan Personalizado</h3>
+                        <p>Diseño de tratamiento específico para tus necesidades</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Terapia Especializada</h3>
+                        <p>Sesiones de tratamiento con especialistas certificados</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Seguimiento Continuo</h3>
+                        <p>Monitoreo de progreso y ajustes del tratamiento</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Promotional Section -->
+    <section class="ai-promotional" id="fisiobot">
+        <div class="container">
+            <div class="ai-promo-grid">
+                <div class="ai-promo-content">
+                    <div class="ai-badge">
+                        <i class="fas fa-robot"></i>
+                        <span>Novedad</span>
+                    </div>
+                    <h2>FisioBot AI: Tu compañero inteligente en la recuperación</h2>
+                    <p class="ai-promo-description">
+                        FisioBot AI te acompañará durante todo tu proceso de rehabilitación, proporcionándote un acompañamiento personalizado y terapias únicas adaptadas específicamente a tu progreso y necesidades.
+                    </p>
+                    
+                    <div class="ai-benefits">
+                        <div class="ai-benefit">
+                            <div class="benefit-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Acompañamiento 24/7</h4>
+                                <p>Asistencia inmediata cuando más la necesites, día y noche</p>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-benefit">
+                            <div class="benefit-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Seguimiento Personalizado</h4>
+                                <p>Monitorea tu progreso y ajusta las recomendaciones en tiempo real</p>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-benefit">
+                            <div class="benefit-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Ejercicios Adaptativos</h4>
+                                <p>Rutinas que evolucionan según tu mejora y capacidades</p>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-benefit">
+                            <div class="benefit-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Recordatorios Inteligentes</h4>
+                                <p>Never miss a session with smart scheduling and reminders</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-cta-buttons">
+                        <a href="/Fisiobot" class="btn btn-secondary">
+                            Probar FisioBot AI Gratis
+                        </a>
+                        <a href="#" class="btn btn-outline">
+                            <i class="fas fa-play-circle"></i>
+                            Ver Demo
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="ai-promo-visual">
+                    <div class="ai-visual-container">
+                        <div class="ai-phone-mockup">
+                            <div class="phone-screen">
+                                <div class="ai-chat-preview">
+                                    <div class="chat-message ai-message">
+                                        <div class="message-avatar">
+                                            <i class="fas fa-robot"></i>
+                                        </div>
+                                        <div class="message-content">
+                                            <strong>FisioBot:</strong> Veo que tu movilidad ha mejorado 15% esta semana. ¿Listo para el siguiente nivel de ejercicios?
+                                        </div>
+                                    </div>
+                                    <div class="chat-message user-message">
+                                        <div class="message-content">
+                                            ¡Sí, me siento mucho mejor!
+                                        </div>
+                                        <div class="message-avatar">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                    </div>
+                                    <div class="chat-message ai-message">
+                                        <div class="message-avatar">
+                                            <i class="fas fa-robot"></i>
+                                        </div>
+                                        <div class="message-content">
+                                            <strong>FisioBot:</strong> Perfecto. He ajustado tu rutina. Empezaremos con...
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ai-feature-tags">
+                            <span class="feature-tag"> AI Personalizada</span>
+                            <span class="feature-tag"> Progreso en Tiempo Real</span>
+                            <span class="feature-tag"> Chat 24/7</span>
+                            <span class="feature-tag"> Planes Adaptativos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Listo para comenzar tu recuperación?</h2>
+                <p>Agenda tu primera consulta y da el primer paso hacia tu bienestar. Nuestros especialistas están listos para ayudarte.</p>
+                <div class="cta-buttons">
+                    <a href="/analisis" class="btn btn-secondary">Solicitar analisis</a>
+                    <a href="/contacto" class="btn btn-outline">Llamar Ahora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <div class="logo-icon">FS</div>
+                        <div class="logo-text">FisioSalud</div>
+                    </div>
+                    <p class="footer-description">Centro especializado en terapia física y rehabilitación con más de 15 años de experiencia mejorando la calidad de vida de nuestros pacientes.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <div class="footer-links">
+                        <a href="servicios.html">Terapéuticos</a>
+                        <a href="nutricion.html">Nutricionales</a>
+                        <a href="implementos.html">Implementos</a>
+                        <a href="#fisiobot">FisioBot AI</a>
+                        <a href="#">Consultas Virtuales</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <div class="footer-links">
+                        <a href="#">Inicio</a>
+                        <a href="#">Nosotros</a>
+                        <a href="#">Especialistas</a>
+                        <a href="#">Testimonios</a>
+                        <a href="#">Blog</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <div class="footer-links">
+                        <a href="tel:3202914521"><i class="fas fa-phone"></i> 320 2914521</a>
+                        <a href="mailto:fisiosalud@gmail.com"><i class="fas fa-envelope"></i> fisiosalud@gmail.com</a>
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Av. Salud #123, Bogotá</a>
+                        <a href="#"><i class="fas fa-clock"></i> Lun-Vie: 7am-8pm</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FisioSalud. Todos los derechos reservados.</p>
+            </div>

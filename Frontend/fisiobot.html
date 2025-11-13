@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FisioBot - Tu Fisioterapia Digital Inteligente</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e4a63;
+            --primary-light: #2a5f7f;
+            --primary-dark: #15384d;
+            --secondary: #00c9b7;
+            --secondary-light: #4df1e0;
+            --accent: #4A6572;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --tech-gradient: linear-gradient(135deg, #1e4a63 0%, #15384d 100%);
+            --health-gradient: linear-gradient(135deg, #00c9b7 0%, #1e4a63 100%);
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --tech-shadow: 0 10px 30px rgba(30, 74, 99, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--tech-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: var(--tech-shadow);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--tech-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            box-shadow: var(--tech-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(30, 74, 99, 0.3);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: var(--health-gradient);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f9fc 0%, #e8f2f8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(30,74,99,0.03)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--tech-shadow);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: var(--transition);
+        }
+
+        .hero-image:hover img {
+            transform: perspective(1000px) rotateY(0);
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: var(--tech-shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Trust Section */
+        .trust-section {
+            padding: 50px 0;
+            text-align: center;
+            background-color: white;
+            position: relative;
+        }
+
+        .trust-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .trust-section p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .trust-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .trust-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+
+        .trust-section:hover .trust-logo::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Capabilities Section */
+        .capabilities {
+            padding: 100px 0;
+            background-color: white;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .capability-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--tech-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(30, 74, 99, 0.1);
+        }
+
+        .capability-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--secondary);
+            transform: scaleY(0);
+            transition: var(--transition);
+        }
+
+        .capability-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .capability-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .capability-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(30, 74, 99, 0.05);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capability-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--health-gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .capability-card:hover .capability-icon::before {
+            opacity: 1;
+        }
+
+        .capability-icon i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .capability-card:hover .capability-icon i {
+            color: white;
+        }
+
+        .capability-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .capability-card p {
+            color: var(--gray);
+        }
+
+        /* Plans Section */
+        .plans-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f9fc 0%, #e8f2f8 100%);
+            position: relative;
+        }
+
+        .plans-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(30,74,99,0.03)"/></svg>');
+            background-size: cover;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--tech-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(30, 74, 99, 0.1);
+            text-align: center;
+        }
+
+        .plan-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--secondary);
+            box-shadow: 0 20px 40px rgba(0, 201, 183, 0.2);
+        }
+
+        .plan-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .plan-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .plan-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(30, 74, 99, 0.05);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card.featured .plan-icon {
+            background: var(--health-gradient);
+        }
+
+        .plan-icon i {
+            font-size: 2rem;
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .plan-card.featured .plan-icon i {
+            color: white;
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-features li i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        .plan-card.featured .plan-features li i {
+            color: var(--primary);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f9fc 0%, #e8f2f8 100%);
+            position: relative;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(30,74,99,0.03)"/></svg>');
+            background-size: cover;
+            transform: scaleX(-1);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--tech-shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 4rem;
+            color: rgba(30, 74, 99, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--health-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: var(--tech-shadow);
+        }
+
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: var(--tech-gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-light {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-light:hover {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 60px 0 30px;
+            position: relative;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons, .cta-buttons {
+                justify-content: center;
+            }
+            
+            .floating-elements {
+                display: none;
+            }
+            
+            .plan-card.featured {
+                transform: none;
+            }
+            
+            .plan-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="logo-text">FisioBot</div>
+            </div>
+            <nav class="nav-links">
+                <a href="#beneficios">Beneficios</a>
+                <a href="#planes">Planes</a>
+                <a href="#testimonios">Testimonios</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <a href="/inicio " class="btn btn-outline">Volver al inicio</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Tecnología avanzada para tu bienestar físico</h1>
+                <p>Una plataforma inteligente que combina la experiencia de fisioterapeutas profesionales con algoritmos de IA para ofrecerte rutinas personalizadas, seguimiento en tiempo real y soporte 24/7.</p>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="FisioBot en acción">
+                <div class="floating-elements">
+                    <div class="floating-element">
+                        <i class="fas fa-heartbeat" style="color: var(--secondary);"></i>
+                        <span>Análisis en tiempo real</span>
+                    </div>
+                    <div class="floating-element">
+                        <i class="fas fa-brain" style="color: var(--primary);"></i>
+                        <span>IA predictiva</span>
+                    </div>
+                    <div class="floating-element">
+                        <i class="fas fa-chart-line" style="color: var(--secondary);"></i>
+                        <span>Seguimiento preciso</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="container">
+            <p>CONFÍA EN LA TECNOLOGÍA AVANZADA PARA TU SALUD</p>
+            <div class="trust-logo">FisioSalud</div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="capabilities" id="beneficios">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tecnología que transforma tu rehabilitación</h2>
+                <p>Una plataforma integral diseñada por fisioterapeutas profesionales y potenciada por inteligencia artificial de vanguardia</p>
+            </div>
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Rutinas guiadas por IA</h3>
+                    <p>Algoritmos inteligentes crean programas de ejercicio progresivos que se adaptan dinámicamente a tu nivel físico y necesidades específicas.</p>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Estimulación inteligente</h3>
+                    <p>Secuencias neuromusculares avanzadas basadas en el análisis de millones de datos de pacientes y validación en tiempo real.</p>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Asistencia 24/7 con IA</h3>
+                    <p>Soporte continuo mediante chatbot inteligente que aprende de tus patrones y te conecta con especialistas cuando es necesario.</p>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fas fa-chart-network"></i>
+                    </div>
+                    <h3>Seguimiento predictivo</h3>
+                    <p>Análisis avanzado de tu progreso con machine learning que anticipa resultados y ajusta tu tratamiento de forma proactiva.</p>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h3>Nutrición personalizada</h3>
+                    <p>Planes de alimentación con algoritmos genéticos que optimizan tu recuperación según tu metabolismo y objetivos.</p>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>Visión artificial avanzada</h3>
+                    <p>Tecnología de computer vision que analiza tu postura y movimientos con precisión milimétrica para prevenir lesiones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section class="plans-section" id="planes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Planes que se adaptan a tus necesidades</h2>
+                <p>Elige el nivel de tecnología y soporte que mejor se ajuste a tu proceso de rehabilitación</p>
+            </div>
+            <div class="plans-grid">
+                <!-- Plan Estándar -->
+                <div class="plan-card">
+                    <div class="plan-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 class="plan-name">Estándar</h3>
+                    <div class="plan-price">$29<span>/mes</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Rutinas básicas personalizadas</li>
+                        <li><i class="fas fa-check"></i> Perfil de usuario personalizable</li>
+                        <li><i class="fas fa-check"></i> Acceso a ejercicios básicos</li>
+                        <li><i class="fas fa-check"></i> Recordatorios de sesiones</li>
+                        <li><i class="fas fa-check"></i> Soporte por email</li>
+                        <li><i class="fas fa-check"></i> App móvil básica</li>
+                    </ul>
+                    <a href="#registro" class="btn btn-outline">Comenzar ahora</a>
+                </div>
+
+                <!-- Plan Premium -->
+                <div class="plan-card featured">
+                    <div class="plan-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="plan-name">Premium</h3>
+                    <div class="plan-price">$59<span>/mes</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Rutinas personalizadas por IA</li>
+                        <li><i class="fas fa-check"></i> Dashboard avanzado de progreso</li>
+                        <li><i class="fas fa-check"></i> Análisis de movimiento con visión artificial</li>
+                        <li><i class="fas fa-check"></i> Plan nutricional inteligente</li>
+                        <li><i class="fas fa-check"></i> Chatbot de soporte 24/7</li>
+                        <li><i class="fas fa-check"></i> Integración con wearables</li>
+                        <li><i class="fas fa-check"></i> Sesiones grupales virtuales</li>
+                        <li><i class="fas fa-check"></i> App móvil premium</li>
+                    </ul>
+                    <a href="#registro" class="btn">Prueba gratuita 7 días</a>
+                </div>
+
+                <!-- Plan Elite -->
+                <div class="plan-card">
+                    <div class="plan-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="plan-name">Elite</h3>
+                    <div class="plan-price">$99<span>/mes</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Todo lo del plan Premium</li>
+                        <li><i class="fas fa-check"></i> Terapeuta personal asignado</li>
+                        <li><i class="fas fa-check"></i> Consultas ilimitadas por video</li>
+                        <li><i class="fas fa-check"></i> Recomendaciones de productos personalizadas</li>
+                        <li><i class="fas fa-check"></i> Análisis genético de recuperación</li>
+                        <li><i class="fas fa-check"></i> Acceso a tecnología experimental</li>
+                        <li><i class="fas fa-check"></i> Prioridad en soporte</li>
+                        <li><i class="fas fa-check"></i> Reportes médicos detallados</li>
+                        <li><i class="fas fa-check"></i> Sesiones de realidad virtual</li>
+                    </ul>
+                    <a href="#registro" class="btn btn-outline">Solicitar demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonios">
+        <div class="container">
+            <div class="section-header">
+                <h2>Historias de éxito con tecnología</h2>
+                <p>Descubre cómo la combinación de fisioterapia tradicional con IA está revolucionando la rehabilitación</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "La tecnología de análisis postural de FisioBot detectó un problema en mi forma de caminar que ningún terapeuta había notado. En 3 meses corregí mi postura y eliminé el dolor crónico de espalda."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-info">
+                            <h4>María Cortés</h4>
+                            <p>Paciente con dolor crónico</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Como fisioterapeuta, FisioBot me permite ofrecer un seguimiento preciso a mis pacientes entre sesiones. Los algoritmos predictivos han mejorado mis resultados en un 40%."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JG</div>
+                        <div class="author-info">
+                            <h4>Javier González</h4>
+                            <p>Fisioterapeuta especializado</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Después de mi cirugía de rodilla, los sensores inteligentes de FisioBot monitorizaron cada movimiento. La IA ajustó mi rehabilitación en tiempo real y recuperé la movilidad 3 semanas antes de lo previsto."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AL</div>
+                        <div class="author-info">
+                            <h4>Ana López</h4>
+                            <p>Paciente post-cirugía</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="prueba">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Experimenta el futuro de la fisioterapia</h2>
+                <p>Únete a la revolución de la salud digital. Nuestra tecnología de vanguardia está respaldada por profesionales médicos y diseñada para optimizar tu recuperación.</p>
+                <div class="cta-buttons">
+                    <!-- En tu página actual, cambia los botones así: -->
+                    <a href="/anuncio" onclick="openModal()" class="btn btn-light">Comenzar prueba gratuita</a>
+                    <a href="/anuncio" onclick="openModal()" class="btn btn-outline">Ver demostración</a>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">Tecnología médica certificada • Sin tarjeta de crédito • Cancela cuando quieras</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>FisioBot</h3>
+                    <p>Tecnología avanzada para tu bienestar físico. Combinamos IA, data science y fisioterapia profesional.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Tecnologías</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-robot"></i> Inteligencia Artificial</a></li>
+                        <li><a href="#"><i class="fas fa-camera"></i> Visión por Computador</a></li>
+                        <li><a href="#"><i class="fas fa-network-wired"></i> IoT y Sensores</a></li>
+                        <li><a href="#"><i class="fas fa-chart-bar"></i> Análisis Predictivo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Salud</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-bone"></i> Rehabilitación Ortopédica</a></li>
+                        <li><a href="#"><i class="fas fa-running"></i> Recuperación Deportiva</a></li>
+                        <li><a href="#"><i class="fas fa-user-injured"></i> Dolor Crónico</a></li>
+                        <li><a href="#"><i class="fas fa-apple-alt"></i> Nutrición Clínica</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Calle Tecnología 133, Ciudad</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +1 234 567 890</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> tech@fisiobot.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Soporte 24/7</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FisioBot Technologies. Todos los derechos reservados. | Tecnología médica certificada CE</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.capability-card, .testimonial-card, .plan-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            }
+        });
+
+        // Add tech particles effect to hero section
+        document.addEventListener('DOMContentLoaded', function() {
+            const hero = document.querySelector('.hero');
+            const particlesContainer = document.createElement('div');
+            particlesContainer.className = 'particles-container';
+            particlesContainer.style.cssText = `
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                overflow: hidden;
+                z-index: 0;
+            `;
+            hero.appendChild(particlesContainer);
+
+            // Create particles
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 4px;
+                    height: 4px;
+                    background: var(--secondary);
+                    border-radius: 50%;
+                    opacity: 0.5;
+                    animation: floatParticle ${10 + Math.random() * 20}s linear infinite;
+                `;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particlesContainer.appendChild(particle);
+            }
+
+            // Add CSS for particle animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatParticle {
+                    0% {
+                        transform: translateY(0) translateX(0);
+                        opacity: 0;
+                    }
+                    10% {
+                        opacity: 0.5;
+                    }
+                    90% {
+                        opacity: 0.5;
+                    }
+                    100% {
+                        transform: translateY(-100px) translateX(${Math.random() > 0.5 ? 20 : -20}px);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ servicio_implementos.nombre }} - FisioSalud</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+    :root {
+        --primary: #4A6572;
+        --secondary: #859EAB;
+        --light: #f8fafc;
+        --dark: #2c3e50;
+        --radius: 12px;
+        --shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--light);
+        margin: 0;
+        padding: 0;
+        color: var(--dark);
+        line-height: 1.6;
+    }
+
+    .modal {
+        background: white;
+        max-width: 1100px;
+        margin: 60px auto;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: visible;
+        padding: 30px;
+    }
+
+    .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #eaeaea;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+    }
+
+    .modal-icon {
+        font-size: 40px;
+        color: var(--primary);
+        margin-right: 15px;
+    }
+
+    .modal-title h2 {
+        margin: 0;
+        font-size: 1.8rem;
+        color: var(--primary);
+        word-wrap: break-word;
+    }
+
+    .modal-title p {
+        margin-top: 5px;
+        color: #555;
+        font-size: 1rem;
+        max-width: 800px;
+        word-break: break-word;
+        white-space: normal;
+    }
+
+    .modal-close {
+        font-size: 28px;
+        text-decoration: none;
+        color: #888;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+
+    .modal-close:hover {
+        color: var(--primary);
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+        gap: 30px;
+        margin-bottom: 25px;
+    }
+
+    .info-section {
+        background: var(--light);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+        overflow: visible;
+    }
+
+    .section-title {
+        color: var(--primary);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #e0e0e0;
+        word-wrap: break-word;
+        white-space: normal;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #444;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .info-value {
+        text-align: right;
+        color: #555;
+        flex: 1;
+        margin-left: 10px;
+        word-break: break-word;
+        white-space: normal;
+    }
+
+    .features-list, .requirements-list {
+        padding-left: 20px;
+        margin: 0;
+        list-style: disc;
+        color: #444;
+        word-wrap: break-word;
+    }
+
+    .features-list li, .requirements-list li {
+        margin-bottom: 6px;
+        line-height: 1.4;
+        white-space: normal;
+    }
+
+    .equipment-card {
+        background: white;
+        border: 1px solid #eee;
+        border-radius: var(--radius);
+        padding: 15px;
+        text-align: center;
+    }
+
+    .equipment-value {
+        font-weight: bold;
+        color: var(--dark);
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+    }
+
+    .equipment-label {
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .difficulty-stars {
+        color: #FFD700;
+        font-size: 1.2rem;
+    }
+
+    .modal-footer {
+        border-top: 2px solid #eaeaea;
+        margin-top: 25px;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .price-section {
+        font-size: 1.4rem;
+        color: var(--primary);
+        font-weight: bold;
+    }
+
+    .weight {
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    .modal-actions a {
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: var(--radius);
+        font-weight: 600;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .btn {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn:hover {
+        background: var(--secondary);
+    }
+
+    .btn-outline {
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        background: none;
+    }
+
+    .btn-outline:hover {
+        background: var(--primary);
+        color: white;
+    }
+
+    /* Responsividad */
+    @media (max-width: 768px) {
+        .modal {
+            padding: 20px;
+            margin: 20px;
+        }
+        .modal-title h2 {
+            font-size: 1.5rem;
+        }
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-icon">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+            <div class="modal-title">
+                <h2>{{ servicio_implementos.nombre }}</h2>
+                <p>{{ servicio_implementos.descripcion }}</p>
+            </div>
+            <a href="/implementos" class="modal-close" title="Volver">&times;</a>
+        </div>
+
+        <div class="modal-body">
+            <div class="info-grid">
+                <div>
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-weight-hanging"></i> Especificaciones Técnicas</h3>
+                        <div class="equipment-card">
+                            <div class="equipment-value">{{ servicio_implementos.peso or 'No especificado' }}</div>
+                            <div class="equipment-label">Peso Individual</div>
+                        </div>
+                        <div class="info-items">
+                            <div class="info-item"><span class="info-label"><i class="fas fa-ruler-combined"></i> Dimensiones</span><span class="info-value">{{ servicio_implementos.dimensiones or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-cube"></i> Material</span><span class="info-value">{{ servicio_implementos.material or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-weight"></i> Peso Total del Set</span><span class="info-value">{{ servicio_implementos.peso_total_set or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-boxes"></i> Contenido del Set</span><span class="info-value">{{ servicio_implementos.contenido_set or 'No especificado' }}</span></div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-chart-line"></i> Características de Uso</h3>
+                        <div class="info-items">
+                            <div class="info-item"><span class="info-label"><i class="fas fa-signal"></i> Dificultad</span>
+                                <span class="info-value">
+                                    {% if servicio_implementos.dificultad %}
+                                        <span class="difficulty-stars">
+                                            {% for i in range(servicio_implementos.dificultad) %}★{% endfor %}
+                                            {% for i in range(5 - servicio_implementos.dificultad) %}☆{% endfor %}
+                                        </span>
+                                        ({{ servicio_implementos.dificultad }}/5)
+                                    {% else %}
+                                        No especificado
+                                    {% endif %}
+                                </span>
+                            </div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-dumbbell"></i> Rango/Peso</span><span class="info-value">{{ servicio_implementos['rango/peso'] or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-running"></i> Ejercicios Posibles</span><span class="info-value">{{ servicio_implementos.ejercicios_posibles or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-male"></i> Grupo Muscular</span><span class="info-value">{{ servicio_implementos.grupo_muscular or 'No especificado' }}</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-heartbeat"></i> Beneficios</h3>
+                        <ul class="features-list">
+                            {% if servicio_implementos.beneficios %}
+                                {% for beneficio in servicio_implementos.beneficios.split(',') %}
+                                    <li>{{ beneficio.strip() }}</li>
+                                {% endfor %}
+                            {% else %}
+                                <li>No especificados</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-calendar-alt"></i> Recomendaciones de Uso</h3>
+                        <div class="info-items">
+                            <div class="info-item"><span class="info-label"><i class="fas fa-history"></i> Frecuencia</span><span class="info-value">{{ servicio_implementos.frecuencia or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-clock"></i> Duración</span><span class="info-value">{{ servicio_implementos.duracion or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-user-check"></i> Uso Recomendado</span><span class="info-value">{{ servicio_implementos.uso_recomendado or 'No especificado' }}</span></div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-tools"></i> Mantenimiento</h3>
+                        <p>{{ servicio_implementos.mantenimiento or 'No especificado' }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3 class="section-title"><i class="fas fa-exclamation-triangle"></i> Consideraciones Importantes</h3>
+                <ul class="requirements-list">
+                    {% if servicio_implementos.contras %}
+                        {% for contra in servicio_implementos.contras.split(',') %}
+                            <li>{{ contra.strip() }}</li>
+                        {% endfor %}
+                    {% else %}
+                        <li>No especificadas</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <div class="price-section">
+                <div class="price">${{ "{:,}".format(servicio_implementos.precio | int) if servicio_implementos.precio else "0" }}</div>
+                <div class="weight"><i class="fas fa-weight-hanging"></i> {{ servicio_implementos.peso_total_set or 'Peso no definido' }}</div>
+            </div>
+            <div class="modal-actions">
+                <a href="/serv_implementos" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Volver</a>
+                <a href="/anuncio_2" class="btn"><i class="fas fa-shopping-cart"></i> Comprar Implemento</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita - FisioSalud</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e4a63;
+            --primary-light: #2a5f7f;
+            --primary-dark: #15384d;
+            --secondary: #FF9A76;
+            --secondary-light: #FFB59A;
+            --accent: #4A6572;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .appointment-section {
+            padding: 40px 0;
+        }
+
+        .appointment-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+        }
+
+        .appointment-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .appointment-header h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .appointment-header p {
+            color: var(--gray);
+        }
+
+        .appointment-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .appointment-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .step.active .step-number {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background-color: var(--primary-light);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 74, 99, 0.2);
+        }
+
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .service-option {
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .service-option:hover {
+            border-color: var(--primary-light);
+        }
+
+        .service-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(30, 74, 99, 0.05);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .service-option h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .service-option p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .service-price {
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .service-details {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 10px;
+        }
+
+        .service-detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .appointment-summary {
+            background-color: rgba(30, 74, 99, 0.05);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .payment-option {
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary-light);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(30, 74, 99, 0.05);
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .acudiente-fields {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            border: 1px solid #e9ecef;
+        }
+
+        .acudiente-fields.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .email-section {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .email-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .email-input-group input {
+            flex: 1;
+        }
+
+        .add-email-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .help-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .help-link a {
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .appointment-steps {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .appointment-steps::before {
+                display: none;
+            }
+            
+            .step {
+                flex-direction: row;
+                gap: 15px;
+            }
+            
+            .step-label {
+                font-size: 1rem;
+            }
+            
+            .service-options, .payment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">FS</div>
+                <div class="logo-text">FisioSalud</div>
+            </div>
+            <a href="/inicio" class="btn btn-outline">Volver al Inicio</a>
+        </div>
+    </header>
+
+    <section class="appointment-section">
+        <div class="container">
+            <div class="appointment-container">
+                <div class="appointment-header">
+                    <h1>Agendar Cita Terapéutica</h1>
+                    <p>Programa tu consulta o tratamiento con nuestros especialistas</p>
+                </div>
+                
+                <div class="appointment-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Servicio</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Información</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Confirmación</div>
+                    </div>
+                </div>
+                
+                <!-- Paso 1: Selección de Servicio -->
+                <div class="step-content active" id="step-1">
+                    <h2>Selecciona un Servicio Terapéutico</h2>
+                    <p>Elige el tratamiento que necesitas</p>
+                    
+                    <div class="service-options" id="service-options-container">
+                        <div class="loading">Cargando servicios...</div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancel-appointment">Cancelar</button>
+                        <button type="button" class="btn" id="next-to-step-2">Siguiente</button>
+                    </div>
+                </div>
+                
+                <!-- Paso 2: Información Personal y Pago -->
+                <div class="step-content" id="step-2">
+                    <h2>Información Personal y Pago</h2>
+                    <p>Completa tus datos y selecciona método de pago</p>
+                    
+                    <form id="patient-info-form">
+                        <h3>Datos del Paciente</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-name">Nombre Completo *</label>
+                                <input type="text" id="patient-name" class="form-control" placeholder="Tu nombre completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patient-phone">Teléfono *</label>
+                                <input type="tel" id="patient-phone" class="form-control" placeholder="Tu número de teléfono" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-email">Correo Electrónico *</label>
+                                <input type="email" id="patient-email" class="form-control" placeholder="tu@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointment-date">Fecha Preferida *</label>
+                                <input type="date" id="appointment-date" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appointment-time">Hora Preferida *</label>
+                            <select id="appointment-time" class="form-control" required>
+                                <option value="">Selecciona una hora</option>
+                                <option value="08:00">8:00 AM</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appointment-notes">Notas Adicionales</label>
+                            <textarea id="appointment-notes" class="form-control" rows="3" placeholder="Describe brevemente tu condición, síntomas o necesidades específicas..."></textarea>
+                        </div>
+
+                        <h3>Información del Acudiente (Opcional)</h3>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="acudiente-toggle">
+                            <label for="acudiente-toggle">Registrar información de acudiente</label>
+                        </div>
+                        
+                        <div class="acudiente-fields" id="acudiente-fields">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="acudiente-name">Nombre Completo *</label>
+                                    <input type="text" id="acudiente-name" class="form-control" placeholder="Nombre del acudiente">
+                                </div>
+                                <div class="form-group">
+                                    <label for="acudiente-id">ID *</label>
+                                    <input type="number" id="acudiente-id" class="form-control" placeholder="Número de identificación">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="acudiente-phone">Teléfono *</label>
+                                    <input type="tel" id="acudiente-phone" class="form-control" placeholder="Teléfono del acudiente">
+                                </div>
+                                <div class="form-group">
+                                    <label for="acudiente-email">Correo Electrónico</label>
+                                    <input type="email" id="acudiente-email" class="form-control" placeholder="correo@acudiente.com">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="acudiente-address">Dirección</label>
+                                <input type="text" id="acudiente-address" class="form-control" placeholder="Dirección del acudiente">
+                            </div>
+                        </div>
+
+                        <h3>Método de Pago</h3>
+                        <div class="payment-options">
+                            <div class="payment-option" data-payment="tarjeta">
+                                <div class="payment-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <h4>Tarjeta de Crédito/Débito</h4>
+                                <p>Pago seguro con tarjeta</p>
+                            </div>
+                            <div class="payment-option" data-payment="transferencia">
+                                <div class="payment-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <h4>Transferencia Bancaria</h4>
+                                <p>Transferencia desde tu banco</p>
+                            </div>
+                            <div class="payment-option" data-payment="efectivo">
+                                <div class="payment-icon">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <h4>Pago en Efectivo</h4>
+                                <p>Pagarás al llegar a la cita</p>
+                            </div>
+                        </div>
+                        <input type="hidden" id="selected-payment" required>
+                    </form>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="back-to-step-1">Anterior</button>
+                        <button type="button" class="btn" id="next-to-step-3">Siguiente</button>
+                    </div>
+                </div>
+                
+                <!-- Paso 3: Confirmación -->
+                <div class="step-content" id="step-3">
+                    <h2>Confirmación de Cita</h2>
+                    <p>Revisa tu información antes de confirmar</p>
+                    
+                    <div class="appointment-summary">
+                        <h3>Resumen de tu Cita</h3>
+                        <div class="summary-item">
+                            <span class="summary-label">Servicio:</span>
+                            <span id="summary-service">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Terapeuta:</span>
+                            <span id="summary-therapist">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Modalidad:</span>
+                            <span id="summary-modality">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Paciente:</span>
+                            <span id="summary-patient">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Teléfono:</span>
+                            <span id="summary-phone">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Correo:</span>
+                            <span id="summary-email">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Fecha:</span>
+                            <span id="summary-date">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Hora:</span>
+                            <span id="summary-time">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Precio:</span>
+                            <span id="summary-price">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Método de Pago:</span>
+                            <span id="summary-payment">-</span>
+                        </div>
+                        <div class="summary-item" id="acudiente-summary" style="display: none;">
+                            <span class="summary-label">Acudiente:</span>
+                            <span id="summary-acudiente">-</span>
+                        </div>
+                    </div>
+
+                    <div class="email-section">
+                        <h3>¿A qué correos enviar esta información?</h3>
+                        <p>Puedes agregar hasta 3 correos electrónicos para recibir la confirmación</p>
+                        
+                        <div id="email-inputs-container">
+                            <div class="email-input-group">
+                                <input type="email" class="form-control email-input" placeholder="correo@ejemplo.com" value="">
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="add-email-btn" id="add-email-btn">
+                            <i class="fas fa-plus"></i> Agregar otro correo
+                        </button>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="back-to-step-2">Anterior</button>
+                        <button type="button" class="btn" id="confirm-appointment">Confirmar Cita</button>
+                    </div>
+                </div>
+                
+                <div class="help-link">
+                    <a href="/advertencia">
+                        <i class="fas fa-question-circle"></i> ¿Necesitas ayuda para completar este formulario?
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Variables globales
+            let currentStep = 1;
+            let selectedService = {};
+            let selectedPayment = '';
+            let hasAcudiente = false;
+            let emailCount = 1;
+            const maxEmails = 3;
+            
+            // Elementos del DOM
+            const steps = document.querySelectorAll('.step');
+            const stepContents = document.querySelectorAll('.step-content');
+            const serviceOptionsContainer = document.getElementById('service-options-container');
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            const acudienteToggle = document.getElementById('acudiente-toggle');
+            const acudienteFields = document.getElementById('acudiente-fields');
+            const acudienteSummary = document.getElementById('acudiente-summary');
+            const emailInputsContainer = document.getElementById('email-inputs-container');
+            const addEmailBtn = document.getElementById('add-email-btn');
+            
+            // Navegación entre pasos
+            function goToStep(stepNumber) {
+                stepContents.forEach(content => content.classList.remove('active'));
+                steps.forEach(step => step.classList.remove('active'));
+                
+                document.getElementById(`step-${stepNumber}`).classList.add('active');
+                document.querySelector(`.step[data-step="${stepNumber}"]`).classList.add('active');
+                
+                currentStep = stepNumber;
+                
+                if (stepNumber === 3) {
+                    updateAppointmentSummary();
+                }
+            }
+            
+            // Simular carga de servicios (reemplazar con endpoint real)
+            function loadServices() {
+                // Datos de ejemplo - reemplazar con llamada a API
+                const servicios = [
+                    {
+                        codigo: 'terapia-1',
+                        nombre: 'Consulta Inicial',
+                        descripcion: 'Evaluación completa y diagnóstico inicial',
+                        terapeuta_disponible: 'Dra. María González',
+                        duracion: '60 minutos',
+                        modalidad: 'Presencial',
+                        inicio_jornada: '08:00',
+                        final_jornada: '17:00',
+                        precio: 50000
+                    },
+                    {
+                        codigo: 'terapia-2',
+                        nombre: 'Masaje Terapéutico',
+                        descripcion: 'Alivio de tensiones musculares y relajación',
+                        terapeuta_disponible: 'Dr. Carlos Rodríguez',
+                        duracion: '45 minutos',
+                        modalidad: 'Presencial',
+                        inicio_jornada: '09:00',
+                        final_jornada: '18:00',
+                        precio: 65000
+                    },
+                    {
+                        codigo: 'terapia-3',
+                        nombre: 'Rehabilitación Física',
+                        descripcion: 'Recuperación de movilidad y fuerza',
+                        terapeuta_disponible: 'Dra. Ana Martínez',
+                        duracion: '60 minutos',
+                        modalidad: 'Presencial',
+                        inicio_jornada: '08:00',
+                        final_jornada: '17:00',
+                        precio: 70000
+                    }
+                ];
+                
+                serviceOptionsContainer.innerHTML = '';
+                
+                servicios.forEach(service => {
+                    const serviceElement = document.createElement('div');
+                    serviceElement.className = 'service-option';
+                    serviceElement.setAttribute('data-service', service.codigo);
+                    serviceElement.innerHTML = `
+                        <div class="service-icon">
+                            <i class="fas fa-hand-holding-medical"></i>
+                        </div>
+                        <h4>${service.nombre}</h4>
+                        <p>${service.descripcion}</p>
+                        <div class="service-details">
+                            <div class="service-detail-item">
+                                <span><strong>Terapeuta:</strong></span>
+                                <span>${service.terapeuta_disponible}</span>
+                            </div>
+                            <div class="service-detail-item">
+                                <span><strong>Duración:</strong></span>
+                                <span>${service.duracion}</span>
+                            </div>
+                            <div class="service-detail-item">
+                                <span><strong>Modalidad:</strong></span>
+                                <span>${service.modalidad}</span>
+                            </div>
+                            <div class="service-detail-item">
+                                <span><strong>Horario:</strong></span>
+                                <span>${service.inicio_jornada} - ${service.final_jornada}</span>
+                            </div>
+                        </div>
+                        <div class="service-price">$${service.precio?.toLocaleString() || 'Consultar'}</div>
+                    `;
+                    
+                    serviceElement.addEventListener('click', function() {
+                        document.querySelectorAll('.service-option').forEach(opt => opt.classList.remove('selected'));
+                        this.classList.add('selected');
+                        selectedService = service;
+                    });
+                    
+                    serviceOptionsContainer.appendChild(serviceElement);
+                });
+            }
+            
+            // Toggle acudiente
+            acudienteToggle.addEventListener('change', function() {
+                hasAcudiente = this.checked;
+                if (hasAcudiente) {
+                    acudienteFields.classList.add('active');
+                } else {
+                    acudienteFields.classList.remove('active');
+                }
+            });
+            
+            // Selección de método de pago
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedPayment = this.getAttribute('data-payment');
+                });
+            });
+            
+            // Agregar campos de email
+            addEmailBtn.addEventListener('click', function() {
+                if (emailCount < maxEmails) {
+                    emailCount++;
+                    const emailInputGroup = document.createElement('div');
+                    emailInputGroup.className = 'email-input-group';
+                    emailInputGroup.innerHTML = `
+                        <input type="email" class="form-control email-input" placeholder="correo${emailCount}@ejemplo.com">
+                        <button type="button" class="btn btn-outline remove-email" style="padding: 8px 12px;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    emailInputsContainer.appendChild(emailInputGroup);
+                    
+                    if (emailCount >= maxEmails) {
+                        addEmailBtn.style.display = 'none';
+                    }
+                }
+            });
+            
+            // Remover campos de email
+            emailInputsContainer.addEventListener('click', function(e) {
+                if (e.target.closest('.remove-email')) {
+                    const emailGroup = e.target.closest('.email-input-group');
+                    emailGroup.remove();
+                    emailCount--;
+                    addEmailBtn.style.display = 'block';
+                }
+            });
+            
+            // Obtener emails ingresados
+            function getEmails() {
+                const emailInputs = document.querySelectorAll('.email-input');
+                const emails = [];
+                emailInputs.forEach(input => {
+                    if (input.value.trim()) {
+                        emails.push(input.value.trim());
+                    }
+                });
+                return emails;
+            }
+            
+            // Actualizar resumen de la cita
+            function updateAppointmentSummary() {
+                document.getElementById('summary-service').textContent = selectedService.nombre || '-';
+                document.getElementById('summary-therapist').textContent = selectedService.terapeuta_disponible || '-';
+                document.getElementById('summary-modality').textContent = selectedService.modalidad || '-';
+                document.getElementById('summary-patient').textContent = document.getElementById('patient-name').value || '-';
+                document.getElementById('summary-phone').textContent = document.getElementById('patient-phone').value || '-';
+                document.getElementById('summary-email').textContent = document.getElementById('patient-email').value || '-';
+                document.getElementById('summary-date').textContent = document.getElementById('appointment-date').value || '-';
+                document.getElementById('summary-time').textContent = document.getElementById('appointment-time').value || '-';
+                document.getElementById('summary-price').textContent = selectedService.precio ? `$${selectedService.precio.toLocaleString()}` : '-';
+                document.getElementById('summary-payment').textContent = getPaymentMethodText(selectedPayment);
+                
+                if (hasAcudiente && document.getElementById('acudiente-name').value) {
+                    acudienteSummary.style.display = 'flex';
+                    document.getElementById('summary-acudiente').textContent = document.getElementById('acudiente-name').value;
+                } else {
+                    acudienteSummary.style.display = 'none';
+                }
+            }
+            
+            // Obtener texto del método de pago
+            function getPaymentMethodText(payment) {
+                const paymentMethods = {
+                    'tarjeta': 'Tarjeta de Crédito/Débito',
+                    'transferencia': 'Transferencia Bancaria',
+                    'efectivo': 'Pago en Efectivo'
+                };
+                return paymentMethods[payment] || '-';
+            }
+            
+            // Validar formulario de información
+            function validateInfoForm() {
+                const name = document.getElementById('patient-name').value;
+                const phone = document.getElementById('patient-phone').value;
+                const email = document.getElementById('patient-email').value;
+                const date = document.getElementById('appointment-date').value;
+                const time = document.getElementById('appointment-time').value;
+                
+                if (!name || !phone || !email || !date || !time) {
+                    alert('Por favor completa todos los campos obligatorios del paciente');
+                    return false;
+                }
+                
+                if (!selectedPayment) {
+                    alert('Por favor selecciona un método de pago');
+                    return false;
+                }
+                
+                if (hasAcudiente) {
+                    const acudienteName = document.getElementById('acudiente-name').value;
+                    const acudienteId = document.getElementById('acudiente-id').value;
+                    const acudientePhone = document.getElementById('acudiente-phone').value;
+                    
+                    if (!acudienteName || !acudienteId || !acudientePhone) {
+                        alert('Por favor completa los campos obligatorios del acudiente');
+                        return false;
+                    }
+                }
+                
+                return true;
+            }
+            
+            // Simular envío de datos (reemplazar con endpoint real)
+            function submitAppointment() {
+                const appointmentData = {
+                    categoria: 'terapia',
+                    servicio: selectedService.nombre,
+                    terapeuta_designado: selectedService.terapeuta_disponible,
+                    modalidad: selectedService.modalidad,
+                    nombre_paciente: document.getElementById('patient-name').value,
+                    telefono: document.getElementById('patient-phone').value,
+                    correo: document.getElementById('patient-email').value,
+                    fecha_cita: document.getElementById('appointment-date').value,
+                    hora_cita: document.getElementById('appointment-time').value,
+                    notas_adicionales: document.getElementById('appointment-notes').value,
+                    tipo_pago: selectedPayment,
+                    emails_adicionales: getEmails()
+                };
+                
+                if (hasAcudiente) {
+                    appointmentData.acudiente = {
+                        nombre_completo: document.getElementById('acudiente-name').value,
+                        ID: document.getElementById('acudiente-id').value,
+                        telefono: document.getElementById('acudiente-phone').value,
+                        correo: document.getElementById('acudiente-email').value,
+                        dirrecion: document.getElementById('acudiente-address').value
+                    };
+                }
+                
+                console.log('Datos a enviar:', appointmentData);
+                return true; // Simular éxito
+            }
+            
+            // Event listeners para navegación
+            document.getElementById('next-to-step-2').addEventListener('click', function() {
+                if (!selectedService.codigo) {
+                    alert('Por favor selecciona un servicio');
+                    return;
+                }
+                goToStep(2);
+            });
+            
+            document.getElementById('back-to-step-1').addEventListener('click', function() {
+                goToStep(1);
+            });
+            
+            document.getElementById('next-to-step-3').addEventListener('click', function() {
+                if (!validateInfoForm()) return;
+                goToStep(3);
+            });
+            
+            document.getElementById('back-to-step-2').addEventListener('click', function() {
+                goToStep(2);
+            });
+            
+            document.getElementById('confirm-appointment').addEventListener('click', function() {
+                const success = submitAppointment();
+                
+                if (success) {
+                    const emails = getEmails();
+                    const emailList = emails.length > 0 ? emails.join(', ') : 'Solo al correo principal';
+                    
+                    alert(`¡Cita agendada exitosamente!\n\nServicio: ${selectedService.nombre}\nFecha: ${document.getElementById('appointment-date').value}\nHora: ${document.getElementById('appointment-time').value}\nPrecio: $${selectedService.precio?.toLocaleString()}\n\nSe enviará confirmación a: ${emailList}`);
+                    
+                    setTimeout(() => {
+                        window.location.href = '/inicio';
+                    }, 2000);
+                } else {
+                    alert('Error al agendar la cita. Por favor intenta nuevamente.');
+                }
+            });
+            
+            // Cancelar cita
+            document.getElementById('cancel-appointment').addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que deseas cancelar el agendamiento? Se perderá toda la información ingresada.')) {
+                    window.location.href = '/inicio';
+                }
+            });
+            
+            // Establecer fecha mínima como hoy
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointment-date').min = today;
+            
+            // Cargar servicios al iniciar
+            loadServices();
+        });
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ servicio_nutricion.nombre }} - FisioSalud</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+    :root {
+        --primary: #E88A66;
+        --secondary: #FFB59A;
+        --light: #fef8f6;
+        --dark: #3a2c28;
+        --radius: 12px;
+        --shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--light);
+        margin: 0;
+        padding: 0;
+        color: var(--dark);
+        line-height: 1.6;
+    }
+
+    .modal {
+        background: white;
+        max-width: 1100px;
+        margin: 60px auto;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: visible;
+        padding: 30px;
+    }
+
+    .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #f0e0da;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+    }
+
+    .modal-icon {
+        font-size: 40px;
+        color: var(--primary);
+        margin-right: 15px;
+    }
+
+    .modal-title h2 {
+        margin: 0;
+        font-size: 1.8rem;
+        color: var(--primary);
+        word-wrap: break-word;
+    }
+
+    .modal-title p {
+        margin-top: 5px;
+        color: #555;
+        font-size: 1rem;
+        max-width: 800px;
+        word-break: break-word;
+        white-space: normal;
+    }
+
+    .modal-close {
+        font-size: 28px;
+        text-decoration: none;
+        color: #888;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+
+    .modal-close:hover {
+        color: var(--primary);
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+        gap: 30px;
+        margin-bottom: 25px;
+    }
+
+    .info-section {
+        background: var(--light);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+        overflow: visible;
+    }
+
+    .section-title {
+        color: var(--primary);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #f0e0da;
+        word-wrap: break-word;
+        white-space: normal;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #444;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .info-value {
+        text-align: right;
+        color: #555;
+        flex: 1;
+        margin-left: 10px;
+        word-break: break-word;
+        white-space: normal;
+    }
+
+    .features-list, .requirements-list {
+        padding-left: 20px;
+        margin: 0;
+        list-style: disc;
+        color: #444;
+        word-wrap: break-word;
+    }
+
+    .features-list li, .requirements-list li {
+        margin-bottom: 6px;
+        line-height: 1.4;
+        white-space: normal;
+    }
+
+    .nutrition-card {
+        background: white;
+        border: 1px solid #f0e0da;
+        border-radius: var(--radius);
+        padding: 15px;
+        text-align: center;
+    }
+
+    .nutrition-value {
+        font-weight: bold;
+        color: var(--dark);
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+    }
+
+    .nutrition-label {
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .modality-tag {
+        background: var(--secondary);
+        color: white;
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-weight: 500;
+        margin-top: 10px;
+    }
+
+    .modal-footer {
+        border-top: 2px solid #f0e0da;
+        margin-top: 25px;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .price-section {
+        font-size: 1.4rem;
+        color: var(--primary);
+        font-weight: bold;
+    }
+
+    .portions {
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    .modal-actions a {
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: var(--radius);
+        font-weight: 600;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .btn {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn:hover {
+        background: var(--secondary);
+    }
+
+    .btn-outline {
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        background: none;
+    }
+
+    .btn-outline:hover {
+        background: var(--primary);
+        color: white;
+    }
+
+    /* Responsividad */
+    @media (max-width: 768px) {
+        .modal {
+            padding: 20px;
+            margin: 20px;
+        }
+        .modal-title h2 {
+            font-size: 1.5rem;
+        }
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-icon">
+                <i class="fas fa-apple-alt"></i>
+            </div>
+            <div class="modal-title">
+                <h2>{{ servicio_nutricion.nombre }}</h2>
+                <p>{{ servicio_nutricion.descripcion }}</p>
+            </div>
+            <a href="/servicios" class="modal-close" title="Volver">&times;</a>
+        </div>
+
+        <div class="modal-body">
+            <div class="info-grid">
+                <div>
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-chart-pie"></i> Información Nutricional</h3>
+                        <div class="nutrition-card">
+                            <div class="nutrition-value">{{ servicio_nutricion.valor_energetico or 'No especificado' }}</div>
+                            <div class="nutrition-label">Valor Energético</div>
+                        </div>
+                        <div class="info-items">
+                            <div class="info-item"><span class="info-label"><i class="fas fa-seedling"></i> Proteínas</span><span class="info-value">{{ servicio_nutricion.proteinas or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-bread-slice"></i> Carbohidratos</span><span class="info-value">{{ servicio_nutricion.carbohidratos or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-oil-can"></i> Grasas</span><span class="info-value">{{ servicio_nutricion.grasas or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-weight"></i> Proteína por Porción</span><span class="info-value">{{ servicio_nutricion['proteina/porcion'] or 'No especificado' }}</span></div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-info-circle"></i> Detalles del Producto</h3>
+                        <div class="info-items">
+                            <div class="info-item"><span class="info-label"><i class="fas fa-clock"></i> Tiempo/Resultado</span><span class="info-value">{{ servicio_nutricion['tiempo/resultado'] or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-prescription-bottle"></i> Dosis Recomendada</span><span class="info-value">{{ servicio_nutricion.dosis_recomendada or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-utensils"></i> Preparación</span><span class="info-value">{{ servicio_nutricion.preparacion or 'No especificado' }}</span></div>
+                            <div class="info-item"><span class="info-label"><i class="fas fa-box"></i> Forma de Almacenar</span><span class="info-value">{{ servicio_nutricion.forma_almacenar or 'No especificado' }}</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-heartbeat"></i> Beneficios</h3>
+                        <ul class="features-list">
+                            {% if servicio_nutricion.beneficios %}
+                                {% for beneficio in servicio_nutricion.beneficios.split(',') %}
+                                    <li>{{ beneficio.strip() }}</li>
+                                {% endfor %}
+                            {% else %}
+                                <li>No especificados</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-exclamation-triangle"></i> Contraindicaciones</h3>
+                        <ul class="requirements-list">
+                            {% if servicio_nutricion.contraindicaciones %}
+                                {% for contra in servicio_nutricion.contraindicaciones.split(',') %}
+                                    <li>{{ contra.strip() }}</li>
+                                {% endfor %}
+                            {% else %}
+                                <li>No especificadas</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><i class="fas fa-ice-cream"></i> Sabores Disponibles</h3>
+                        <div class="modality-tag"><i class="fas fa-palette"></i> {{ servicio_nutricion.sabores or 'No especificados' }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3 class="section-title"><i class="fas fa-calendar-check"></i> Momento Ideal Post-Tratamiento</h3>
+                <p>{{ servicio_nutricion.momento_ideal_post_tratamiento or 'No especificado' }}</p>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <div class="price-section">
+                <div class="price">${{ "{:,}".format(servicio_nutricion.precio | int) if servicio_nutricion.precio else "0" }}</div>
+                <div class="portions"><i class="fas fa-box-open"></i> {{ servicio_nutricion.porciones or 'Porciones no definidas' }}</div>
+            </div>
+            <div class="modal-actions">
+                <a href="/nutricionales" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Volver</a>
+                <a href="/anuncio_2" class="btn"><i class="fas fa-shopping-cart"></i> Comprar Producto</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

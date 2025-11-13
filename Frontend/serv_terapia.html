@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Terapéuticos - FisioSalud</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e6a63;
+            --primary-light: #2a8c82;
+            --primary-dark: #154a44;
+            --secondary: #FF9A76;
+            --accent: #3a5a6d;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #FF8A5F;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .breadcrumb-links {
+            display: flex;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-links a {
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .breadcrumb-links a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb-links span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Services Navigation */
+        .services-nav {
+            background: white;
+            padding: 30px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filters {
+            margin-bottom: 20px;
+        }
+
+        .filters-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filters-title h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .clear-filters {
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .clear-filters:hover {
+            text-decoration: underline;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-card {
+            background: var(--light);
+            border: 2px solid transparent;
+            border-radius: var(--border-radius);
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-card.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-card:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .filter-card h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-header {
+            padding: 25px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .service-body {
+            padding: 25px;
+        }
+
+        .service-features {
+            margin: 20px 0;
+        }
+
+        .service-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+
+        .service-features li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .service-duration {
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .service-footer {
+            padding: 0 25px 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .service-footer .btn {
+            flex: 1;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 10px;
+            text-transform: uppercase;
+        }
+
+        .badge-popular {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .badge-new {
+            background: var(--accent);
+            color: white;
+        }
+
+        .badge-specialized {
+            background: #dc3545;
+            color: white;
+        }
+
+        .badge-advanced {
+            background: #6f42c1;
+            color: white;
+        }
+
+        /* Service Levels */
+        .service-level {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 10px;
+        }
+
+        /* Specialized Notice */
+        .specialized-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-footer {
+                flex-direction: column;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .filters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">FS</div>
+                <div class="logo-text">FisioSalud</div>
+            </div>
+        
+            <div class="nav-actions">
+                <a href="/inicio" class="btn">Volver al inicio</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Servicios Terapéuticos Integrales</h1>
+            <p>Desde masajes relajantes hasta tratamientos especializados con evaluación médica. Tu bienestar es nuestra prioridad.</p>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-links">
+                <a href="/inicio">Inicio</a> / <span>Servicios Terapéuticos</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Navigation -->
+    <section class="services-nav">
+        <div class="container">
+            <!-- Filtros -->
+            <div class="filters">
+                <div class="filters-title">
+                    <h3>Filtrar Servicios</h3>
+                    <div class="clear-filters">Limpiar filtros</div>
+                </div>
+                <div class="filters-grid">
+                    <div class="filter-card active" data-category="all">
+                        <div class="filter-icon">
+                            <i class="fas fa-filter"></i>
+                        </div>
+                        <h4>Todos</h4>
+                    </div>
+                    <div class="filter-card" data-category="basic">
+                        <div class="filter-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h4>Básicos</h4>
+                    </div>
+                    <div class="filter-card" data-category="intermediate">
+                        <div class="filter-icon">
+                            <i class="fas fa-hand-holding-medical"></i>
+                        </div>
+                        <h4>Intermedios</h4>
+                    </div>
+                    <div class="filter-card" data-category="specialized">
+                        <div class="filter-icon">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <h4>Especializados</h4>
+                    </div>
+                    <div class="filter-card" data-category="advanced">
+                        <div class="filter-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>Avanzados</h4>
+                    </div>
+                    <div class="filter-card" data-category="new">
+                        <div class="filter-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>Nuevos</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios Terapéuticos</h2>
+                <p>Selecciona el tratamiento que mejor se adapte a tus necesidades de salud y bienestar</p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="services-grid">
+                <!-- Servicio 1: Masaje Básico -->
+                <div class="service-card" data-category="basic">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-spa"></i></div>
+                        <div>
+                            <h3>Masaje Relajante</h3>
+                            <div class="service-level">
+                                <i class="fas fa-star"></i> Nivel Básico
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Masaje suave diseñado para reducir el estrés, promover la relajación y mejorar la circulación sanguínea.</p>
+                        <ul class="service-features">
+                            <li>Reducción del estrés y ansiedad</li>
+                            <li>Mejora de la circulación</li>
+                            <li>Alivio de tensiones leves</li>
+                            <li>Promueve el bienestar general</li>
+                            <li>Sin requisitos médicos</li>
+                        </ul>
+                        <div class="service-meta">
+                            <div class="service-price">$35.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 45 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="#" class="btn">Reservar</a>
+                        <a href="/servicio/12AB34" class="btn">Más info</a>
+
+                    </div>
+                </div>
+
+                <!-- Servicio 2: Estiramientos -->
+                <div class="service-card" data-category="basic">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-hands"></i></div>
+                        <div>
+                            <h3>Terapia de Estiramientos <span class="badge badge-popular">POPULAR</span></h3>
+                            <div class="service-level">
+                                <i class="fas fa-star"></i> Nivel Básico
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Sesiones guiadas de estiramiento para mejorar flexibilidad, prevenir lesiones y aliviar tensiones.</p>
+                        <ul class="service-features">
+                            <li>Aumento de la flexibilidad muscular</li>
+                            <li>Mejora de la postura corporal</li>
+                            <li>Prevención de lesiones</li>
+                            <li>Alivio de dolores por sedentarismo</li>
+                            <li>Técnicas de respiración consciente</li>
+                        </ul>
+                        <div class="service-meta">
+                            <div class="service-price">$40.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 50 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="#" class="btn">Reservar</a>
+                        <a href="/servicio/23WE45" class="btn">Más info</a>
+
+                    </div>
+                </div>
+
+                <!-- Servicio 3: Masaje Terapéutico -->
+                <div class="service-card" data-category="intermediate">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                        <div>
+                            <h3>Masaje Terapéutico <span class="badge badge-new">NUEVO</span></h3>
+                            <div class="service-level">
+                                <i class="fas fa-star-half-alt"></i> Nivel Intermedio
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Técnicas manuales específicas para aliviar contracturas musculares y dolores localizados.</p>
+                        <ul class="service-features">
+                            <li>Alivio de contracturas musculares</li>
+                            <li>Liberación de puntos gatillo</li>
+                            <li>Mejora de movilidad articular</li>
+                            <li>Reducción de dolor localizado</li>
+                            <li>Técnicas de masaje profundo</li>
+                        </ul>
+                        <div class="service-meta">
+                            <div class="service-price">$55.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 60 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="#" class="btn">Reservar</a>
+                        <a href="/servicio/76BG12" class="btn">Más info</a>
+
+                    </div>
+                </div>
+
+                <!-- Servicio 4: Rehabilitación Deportiva -->
+                <div class="service-card" data-category="intermediate">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-running"></i></div>
+                        <div>
+                            <h3>Rehabilitación Deportiva</h3>
+                            <div class="service-level">
+                                <i class="fas fa-star-half-alt"></i> Nivel Intermedio
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Programa personalizado para recuperación de lesiones deportivas y mejora del rendimiento físico.</p>
+                        <ul class="service-features">
+                            <li>Recuperación de esguinces</li>
+                            <li>Fortalecimiento muscular</li>
+                            <li>Reeducación de la marcha</li>
+                            <li>Prevención de nuevas lesiones</li>
+                            <li>Plan de ejercicios personalizado</li>
+                        </ul>
+                        <div class="service-meta">
+                            <div class="service-price">$65.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 75 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="#" class="btn">Reservar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Servicio 5: Punción Seca -->
+                <div class="service-card" data-category="specialized">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-syringe"></i></div>
+                        <div>
+                            <h3>Punción Seca <span class="badge badge-specialized">ESPECIALIZADO</span></h3>
+                            <div class="service-level">
+                                <i class="fas fa-stethoscope"></i> Requiere Evaluación
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Técnica especializada donde se insertan agujas finas en puntos gatillo para desactivar contracturas profundas.</p>
+                        <ul class="service-features">
+                            <li>Desactivación de puntos gatillo</li>
+                            <li>Alivio de dolor miofascial</li>
+                            <li>Mejora de movilidad muscular</li>
+                            <li>Resultados inmediatos</li>
+                            <li>Técnica mínimamente invasiva</li>
+                        </ul>
+                        <div class="specialized-notice">
+                            <i class="fas fa-exclamation-triangle"></i> Requiere evaluación médica previa
+                        </div>
+                        <div class="service-meta">
+                            <div class="service-price">$75.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 45 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="/requisitos_especiales" class="btn">Ver Requisitos</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Servicio 6: Electroterapia -->
+                <div class="service-card" data-category="specialized">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <h3>Electroterapia Avanzada <span class="badge badge-specialized">ESPECIALIZADO</span></h3>
+                            <div class="service-level">
+                                <i class="fas fa-stethoscope"></i> Requiere Evaluación
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Uso de corrientes eléctricas terapéuticas para manejo del dolor y estimulación muscular.</p>
+                        <ul class="service-features">
+                            <li>Alivio de dolor crónico</li>
+                            <li>Estimulación muscular</li>
+                            <li>Reducción de inflamación</li>
+                            <li>Mejora de circulación local</li>
+                            <li>Aceleración de recuperación</li>
+                        </ul>
+                        <div class="specialized-notice">
+                            <i class="fas fa-exclamation-triangle"></i> Requiere diagnóstico médico
+                        </div>
+                        <div class="service-meta">
+                            <div class="service-price">$70.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 50 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="requisitos.html" class="btn">Ver Requisitos</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Servicio 7: Terapia Neural -->
+                <div class="service-card" data-category="advanced">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-brain"></i></div>
+                        <div>
+                            <h3>Terapia Neural <span class="badge badge-advanced">AVANZADO</span></h3>
+                            <div class="service-level">
+                                <i class="fas fa-user-md"></i> Con Especialista
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Tratamiento del sistema neurovegetativo para condiciones crónicas y alteraciones del sistema nervioso.</p>
+                        <ul class="service-features">
+                            <li>Tratamiento de neuralgias</li>
+                            <li>Alteraciones neurovegetativas</li>
+                            <li>Dolores crónicos complejos</li>
+                            <li>Enfoque holístico</li>
+                            <li>Evaluación integral</li>
+                        </ul>
+                        <div class="specialized-notice">
+                            <i class="fas fa-exclamation-triangle"></i> Solo con especialista certificado
+                        </div>
+                        <div class="service-meta">
+                            <div class="service-price">$95.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 90 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="requisitos.html" class="btn">Solicitar Evaluación</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Servicio 8: Rehabilitación Post-Quirúrgica -->
+                <div class="service-card" data-category="advanced">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-procedures"></i></div>
+                        <div>
+                            <h3>Rehabilitación Post-Quirúrgica <span class="badge badge-advanced">AVANZADO</span></h3>
+                            <div class="service-level">
+                                <i class="fas fa-user-md"></i> Con Especialista
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Programa intensivo de recuperación después de cirugías ortopédicas o procedimientos invasivos.</p>
+                        <ul class="service-features">
+                            <li>Seguimiento post-operatorio</li>
+                            <li>Recuperación de movilidad</li>
+                            <li>Manejo del dolor post-quirúrgico</li>
+                            <li>Prevención de complicaciones</li>
+                            <li>Trabajo multidisciplinario</li>
+                        </ul>
+                        <div class="specialized-notice">
+                            <i class="fas fa-exclamation-triangle"></i> Requiere historial médico completo
+                        </div>
+                        <div class="service-meta">
+                            <div class="service-price">$120.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 120 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="requisitos.html" class="btn">Solicitar Evaluación</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Servicio 9: Drenaje Linfático -->
+                <div class="service-card" data-category="basic">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-tint"></i></div>
+                        <div>
+                            <h3>Drenaje Linfático Manual</h3>
+                            <div class="service-level">
+                                <i class="fas fa-star"></i> Nivel Básico
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Técnica suave que estimula el sistema linfático para eliminar toxinas y reducir la retención de líquidos.</p>
+                        <ul class="service-features">
+                            <li>Reducción de edemas</li>
+                            <li>Eliminación de toxinas</li>
+                            <li>Mejora del sistema inmunológico</li>
+                            <li>Alivio de piernas cansadas</li>
+                            <li>Relajación profunda</li>
+                        </ul>
+                        <div class="service-meta">
+                            <div class="service-price">$45.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 50 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="#" class="btn">Reservar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Servicio 10: Terapia Craneosacral -->
+                <div class="service-card" data-category="intermediate">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-head-side-brain"></i></div>
+                        <div>
+                            <h3>Terapia Craneosacral <span class="badge badge-new">NUEVO</span></h3>
+                            <div class="service-level">
+                                <i class="fas fa-star-half-alt"></i> Nivel Intermedio
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Técnica manual suave para evaluar y mejorar el funcionamiento del sistema craneosacral.</p>
+                        <ul class="service-features">
+                            <li>Alivio de cefaleas y migrañas</li>
+                            <li>Reducción del estrés</li>
+                            <li>Mejora de la movilidad craneal</li>
+                            <li>Equilibrio del sistema nervioso</li>
+                            <li>Liberación de tensiones profundas</li>
+                        </ul>
+                        <div class="service-meta">
+                            <div class="service-price">$60.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 60 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="#" class="btn">Reservar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Servicio 11: Vendaje Neuromuscular -->
+                <div class="service-card" data-category="specialized">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-band-aid"></i></div>
+                        <div>
+                            <h3>Vendaje Neuromuscular</h3>
+                            <div class="service-level">
+                                <i class="fas fa-stethoscope"></i> Requiere Evaluación
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Aplicación de vendas elásticas especiales para facilitar el proceso natural de curación del cuerpo.</p>
+                        <ul class="service-features">
+                            <li>Alivio del dolor</li>
+                            <li>Mejora de la circulación</li>
+                            <li>Corrección de la postura</li>
+                            <li>Reducción de inflamación</li>
+                            <li>Soporte muscular y articular</li>
+                        </ul>
+                        <div class="specialized-notice">
+                            <i class="fas fa-exclamation-triangle"></i> Requiere evaluación previa
+                        </div>
+                        <div class="service-meta">
+                            <div class="service-price">$50.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 30 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="requisitos.html" class="btn">Ver Requisitos</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+                <!-- Servicio 12: Terapia Miofascial -->
+                <div class="service-card" data-category="intermediate">
+                    <div class="service-header">
+                        <div class="service-icon"><i class="fas fa-hands-helping"></i></div>
+                        <div>
+                            <h3>Terapia Miofascial</h3>
+                            <div class="service-level">
+                                <i class="fas fa-star-half-alt"></i> Nivel Intermedio
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <p>Técnica que libera la tensión en el tejido conectivo (fascia) que rodea los músculos y órganos.</p>
+                        <ul class="service-features">
+                            <li>Liberación de restricciones fasciales</li>
+                            <li>Mejora de la movilidad</li>
+                            <li>Reducción del dolor crónico</li>
+                            <li>Mejora de la postura</li>
+                            <li>Alivio de tensiones profundas</li>
+                        </ul>
+                        <div class="service-meta">
+                            <div class="service-price">$65.000</div>
+                            <div class="service-duration">
+                                <i class="fas fa-clock"></i> 60 min
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <a href="#" class="btn">Reservar</a>
+                        <a href="#" class="btn btn-outline">Más Info</a>
+                    </div>
+                </div>
+
+               
+                
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>¿No Estás Seguro de Qué Servicio Necesitas?</h2>
+            <p>Nuestros especialistas pueden evaluar tu condición y recomendarte el tratamiento más adecuado para tu situación específica.</p>
+            <div class="cta-buttons">
+                <a href="cita.html" class="btn btn-secondary">Agendar Evaluación</a>
+                <a href="contacto.html" class="btn btn-outline">Hablar con Especialista</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FisioSalud</h3>
+                    <p>Tu centro integral de bienestar físico y terapéutico.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul class="footer-links">
+                        <li><a href="/serv_terapia">Terapias Básicas</a></li>
+                        <li><a href="/requisitos_especiales">Terapias Especializadas</a></li>
+                        <li><a href="/servicios_terapia">Rehabilitación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Productos</h3>
+                    <ul class="footer-links">
+                        <li><a href="/implementos">Equipo Terapéutico</a></li>
+                        <li><a href="/nutricionales">Suplementos</a></li>
+                        <li><a href="/nutricionales">Productos Nutricionales</a></li>
+                        <li><a href="/implementos">Accesorios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Salud 123, Ciudad</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@fisiosalud.com</li>
+                        <li><i class="fas fa-clock"></i> Lun-Vie: 8am - 8pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FisioSalud. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filtrado de servicios por categoría
+            const filterCards = document.querySelectorAll('.filter-card');
+            const serviceCards = document.querySelectorAll('.service-card');
+            const clearFiltersBtn = document.querySelector('.clear-filters');
+
+            filterCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remover active de todos los filtros
+                    filterCards.forEach(c => c.classList.remove('active'));
+                    // Agregar active al filtro clickeado
+                    this.classList.add('active');
+
+                    const category = this.getAttribute('data-category');
+
+                    // Mostrar/ocultar servicios según categoría
+                    serviceCards.forEach(serviceCard => {
+                        if (category === 'all' || serviceCard.getAttribute('data-category') === category) {
+                            serviceCard.style.display = 'block';
+                            setTimeout(() => {
+                                serviceCard.style.opacity = '1';
+                                serviceCard.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            serviceCard.style.opacity = '0';
+                            serviceCard.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                serviceCard.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+
+            // Limpiar filtros
+            clearFiltersBtn.addEventListener('click', function() {
+                filterCards.forEach(c => c.classList.remove('active'));
+                filterCards[0].classList.add('active'); // Activar "Todos"
+                
+                serviceCards.forEach(serviceCard => {
+                    serviceCard.style.display = 'block';
+                    setTimeout(() => {
+                        serviceCard.style.opacity = '1';
+                        serviceCard.style.transform = 'translateY(0)';
+                    }, 50);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

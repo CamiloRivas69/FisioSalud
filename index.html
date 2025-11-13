@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página en Proceso - FisioSalud</title>
+  <style>
+    :root {
+      --verde-claro: #cad9ce;
+      --verde-apagado: #75ab92;
+      --gris-oscuro: #2e2e2e;
+      --blanco: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--verde-claro);
+      color: var(--gris-oscuro);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    h1 {
+      font-family: 'Segoe UI Black', sans-serif;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--gris-oscuro);
+    }
+
+    p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .loader {
+      width: 80px;
+      height: 80px;
+      border: 8px solid rgba(255, 255, 255, 0.6);
+      border-top: 8px solid var(--verde-apagado);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 2rem;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .btn {
+      background: var(--verde-apagado);
+      color: var(--blanco);
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #679b82;
+    }
+
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="emoji">🛠️</div>
+  <h1>¡Oops! Página en construcción</h1>
+  <p>Estamos dándole unos ajustes mágicos a esta página. 🧪<br>
+  Pronto estará lista para que disfrutes de la mejor experiencia FisioSalud 💚.</p>
+  <div class="loader"></div>
+  <a href="#" class="btn">Volver más tarde 😎</a>
+</body>
+</html>
